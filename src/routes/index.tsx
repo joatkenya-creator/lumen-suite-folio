@@ -62,12 +62,12 @@ export const Route = createFileRoute("/")({
     meta: [
       {
         title:
-          "Lumen Studio — Premium Web Design Agency | Websites That Grow Businesses",
+          "Joat Kenya Craft Smith — Premium Web Design Agency | Websites That Grow Businesses",
       },
       {
         name: "description",
         content:
-          "Lumen Studio is a premium web design agency building high-performance websites for businesses across every industry — corporate, real estate, healthcare, e-commerce, AI-powered, and more.",
+          "Joat Kenya Craft Smith is a premium web design agency building high-performance websites for businesses across every industry — corporate, real estate, healthcare, e-commerce, AI-powered, and more.",
       },
       {
         name: "keywords",
@@ -76,7 +76,7 @@ export const Route = createFileRoute("/")({
       },
       {
         property: "og:title",
-        content: "Lumen Studio — We Build Websites That Grow Businesses",
+        content: "Joat Kenya Craft Smith — We Build Websites That Grow Businesses",
       },
       {
         property: "og:description",
@@ -201,10 +201,10 @@ function Nav() {
         >
           <a href="#top" className="flex items-center gap-2.5">
             <span className="grid h-9 w-9 place-items-center rounded-xl gradient-brand text-white font-bold text-lg shadow-[0_10px_30px_-10px_rgba(124,58,237,0.7)]">
-              L
+              J
             </span>
             <span className="font-display text-lg font-semibold tracking-tight">
-              Lumen<span className="text-white/40"> Studio</span>
+              Joat Kenya<span className="text-white/40"> Craft Smith</span>
             </span>
           </a>
 
@@ -294,7 +294,7 @@ function HeroBrowserMockup() {
           <span className="h-2.5 w-2.5 rounded-full bg-yellow-500/70" />
           <span className="h-2.5 w-2.5 rounded-full bg-green-500/70" />
           <div className="ml-2 flex-1 rounded-full bg-white/5 px-3 py-1 text-[11px] text-white/30">
-            lumenstudio.dev/client-project
+            joatkenya.com/client-project
           </div>
         </div>
 
@@ -569,7 +569,7 @@ function About() {
               <span className="gradient-text">digital excellence</span>
             </h2>
             <p className="mt-6 text-white/60 text-lg leading-relaxed">
-              Lumen Studio is a full-service web design agency helping businesses
+              Joat Kenya Craft Smith is a full-service web design agency helping businesses
               across every industry build a powerful online presence. We combine
               strategic thinking, premium design, and modern technology to create
               websites that don't just look great — they generate real results.
@@ -930,7 +930,7 @@ function CTABanner() {
             <span className="gradient-text">dream website?</span>
           </h2>
           <p className="mt-4 text-lg text-white/60 max-w-2xl mx-auto">
-            Join 150+ businesses that trust Lumen Studio to grow their online
+            Join 150+ businesses that trust Joat Kenya Craft Smith to grow their online
             presence. Tell us your idea — we'll respond with a free plan within
             24 hours.
           </p>
@@ -976,7 +976,7 @@ function WhyChooseUs() {
     <section id="why-us" className="relative py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <SectionHeader
-          eyebrow="Why Lumen Studio"
+          eyebrow="Why Choose Us"
           title="Built to a different standard"
           subtitle="We don't just build websites — we build digital assets that work for your business 24/7."
         />
@@ -1208,11 +1208,11 @@ function Process() {
 // ─── Testimonials ─────────────────────────────────────────────────────────────
 
 const TESTIMONIALS = [
-  { name: "Sofia Alvarez", role: "CEO, Nexus Corp", initials: "SA", color: "from-[#2563EB] to-[#7C3AED]", quote: "Lumen rebuilt our company website from scratch. The result was stunning — organic traffic doubled in 3 months and our sales team loves sending the link to prospects.", rating: 5 },
+  { name: "Sofia Alvarez", role: "CEO, Nexus Corp", initials: "SA", color: "from-[#2563EB] to-[#7C3AED]", quote: "Joat Kenya Craft Smith rebuilt our company website from scratch. The result was stunning — organic traffic doubled in 3 months and our sales team loves sending the link to prospects.", rating: 5 },
   { name: "Marcus Chen", role: "Founder, TechVentures", initials: "MC", color: "from-[#7C3AED] to-[#06B6D4]", quote: "The AI chatbot they built now handles 60% of our support inquiries automatically. Best technology investment we made this year. Response time dropped from hours to seconds.", rating: 5 },
   { name: "Dr. Priya Nair", role: "Director, MedCare Clinic", initials: "PN", color: "from-[#06B6D4] to-[#2563EB]", quote: "Our new healthcare website with online booking completely transformed patient intake. Appointment requests increased 40% in the first month after launch.", rating: 5 },
   { name: "James Okafor", role: "Managing Partner, Premier Law Group", initials: "JO", color: "from-[#2563EB] to-[#06B6D4]", quote: "Professional, detail-oriented, and they truly understand what law firms need. Our new website projects the authority and trust our clients expect from day one.", rating: 5 },
-  { name: "Amara Diallo", role: "Executive Director, Hope Foundation", initials: "AD", color: "from-[#7C3AED] to-[#2563EB]", quote: "Our NGO website now tells our story beautifully and online donations increased 65% since launch. Lumen understood our mission and delivered beyond all expectations.", rating: 5 },
+  { name: "Amara Diallo", role: "Executive Director, Hope Foundation", initials: "AD", color: "from-[#7C3AED] to-[#2563EB]", quote: "Our NGO website now tells our story beautifully and online donations increased 65% since launch. Joat Kenya Craft Smith understood our mission and delivered beyond all expectations.", rating: 5 },
 ];
 
 function Testimonials() {
@@ -1456,7 +1456,7 @@ function Contact() {
             </a>
 
             {[
-              { icon: Mail, label: "hello@lumenstudio.dev", href: "mailto:hello@lumenstudio.dev" },
+              { icon: Mail, label: "hello@joatkenya.com", href: "mailto:hello@joatkenya.com" },
               { icon: Phone, label: "+1 (555) 000-0000", href: "tel:+15550000000" },
               { icon: MapPin, label: "Available Worldwide · Remote", href: "#" },
             ].map((c) => (
@@ -1629,7 +1629,7 @@ function Footer() {
                 L
               </span>
               <span className="font-display text-lg font-semibold">
-                Lumen<span className="text-white/40"> Studio</span>
+                Joat Kenya<span className="text-white/40"> Craft Smith</span>
               </span>
             </a>
             <p className="mt-4 text-sm text-white/50 max-w-xs leading-relaxed">
@@ -1686,7 +1686,7 @@ function Footer() {
         </div>
 
         <div className="mt-12 flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-white/5 pt-6 text-xs text-white/40">
-          <span>© {new Date().getFullYear()} Lumen Studio. All rights reserved.</span>
+          <span>© {new Date().getFullYear()} Joat Kenya Craft Smith. All rights reserved.</span>
           <span>Crafted with care · Built for performance · Designed to convert</span>
         </div>
       </div>

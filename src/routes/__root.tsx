@@ -77,14 +77,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lumen Studio — Premium Web Design Agency | Websites That Grow Businesses" },
+      { title: "Joat Kenya Craft Smith — Premium Web Design Agency | Websites That Grow Businesses" },
       {
         name: "description",
         content:
-          "Lumen Studio is a premium web design agency building modern, high-performance websites for businesses across every industry — corporate, real estate, healthcare, e-commerce, AI-powered, and more.",
+          "Joat Kenya Craft Smith is a premium web design agency building modern, high-performance websites for businesses across every industry — corporate, real estate, healthcare, e-commerce, AI-powered, and more.",
       },
-      { name: "author", content: "Lumen Studio" },
-      { property: "og:title", content: "Lumen Studio — We Build Websites That Grow Businesses" },
+      { name: "author", content: "Joat Kenya Craft Smith" },
+      { property: "og:title", content: "Joat Kenya Craft Smith — We Build Websites That Grow Businesses" },
       {
         property: "og:description",
         content: "Premium websites, AI-powered solutions, and digital experiences that convert visitors into customers.",

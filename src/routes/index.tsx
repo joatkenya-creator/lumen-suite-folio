@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { motion, useScroll, useSpring, AnimatePresence } from "framer-motion";
+import { motion, useScroll, useSpring, AnimatePresence, useInView } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import {
   ArrowRight,
@@ -8,9 +8,6 @@ import {
   Search,
   Bot,
   Wrench,
-  Github,
-  Linkedin,
-  Mail,
   MessageCircle,
   Star,
   ChevronDown,
@@ -27,10 +24,30 @@ import {
   ShieldCheck,
   LifeBuoy,
   ArrowUp,
+  Building2,
+  Home,
+  GraduationCap,
+  Heart,
+  Utensils,
+  Globe,
+  ShoppingCart,
+  Cpu,
+  Target,
+  Zap,
+  Shield,
+  TrendingUp,
+  Award,
+  Check,
+  Phone,
+  Mail,
+  MapPin,
+  DollarSign,
+  Landmark,
+  Bed,
+  Briefcase,
 } from "lucide-react";
 
 import heroBg from "@/assets/hero-bg.jpg";
-import profile from "@/assets/profile.jpg";
 import p1 from "@/assets/project-1.jpg";
 import p2 from "@/assets/project-2.jpg";
 import p3 from "@/assets/project-3.jpg";
@@ -38,21 +55,43 @@ import p4 from "@/assets/project-4.jpg";
 import p5 from "@/assets/project-5.jpg";
 import p6 from "@/assets/project-6.jpg";
 
+// ─── Route ────────────────────────────────────────────────────────────────────
+
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Nova Ryder — Web Developer, SEO Specialist & AI Solutions" },
+      {
+        title:
+          "Lumen Studio — Premium Web Design Agency | Websites That Grow Businesses",
+      },
       {
         name: "description",
         content:
-          "I build modern, fast, SEO-optimized websites and AI-powered solutions that turn visitors into customers.",
+          "Lumen Studio is a premium web design agency building high-performance websites for businesses across every industry — corporate, real estate, healthcare, e-commerce, AI-powered, and more.",
       },
+      {
+        name: "keywords",
+        content:
+          "web design agency, website development, corporate website, e-commerce website, AI website, SEO agency, real estate website, hospital website, school website, restaurant website",
+      },
+      {
+        property: "og:title",
+        content: "Lumen Studio — We Build Websites That Grow Businesses",
+      },
+      {
+        property: "og:description",
+        content:
+          "Premium websites, AI-powered solutions, and digital experiences that convert visitors into customers.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "robots", content: "index, follow" },
     ],
   }),
-  component: Portfolio,
+  component: AgencyWebsite,
 });
 
-/* ---------------- helpers ---------------- */
+// ─── Animation Helpers ────────────────────────────────────────────────────────
 
 const fadeUp = {
   initial: { opacity: 0, y: 24 },
@@ -104,15 +143,37 @@ function useCountUp(target: number, inView: boolean, duration = 1600) {
   return value;
 }
 
-/* ---------------- Navigation ---------------- */
+function AnimatedStat({
+  value,
+  suffix,
+  label,
+}: {
+  value: number;
+  suffix: string;
+  label: string;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { once: true });
+  const n = useCountUp(value, inView);
+  return (
+    <div ref={ref} className="glass gradient-border rounded-3xl p-6 text-center">
+      <div className="font-display text-4xl font-semibold gradient-text">
+        {n}
+        {suffix}
+      </div>
+      <div className="mt-2 text-xs uppercase tracking-widest text-white/50">{label}</div>
+    </div>
+  );
+}
+
+// ─── Navigation ───────────────────────────────────────────────────────────────
 
 const NAV = [
   { label: "About", href: "#about" },
   { label: "Services", href: "#services" },
-  { label: "Work", href: "#work" },
-  { label: "Skills", href: "#skills" },
+  { label: "Portfolio", href: "#portfolio" },
+  { label: "Pricing", href: "#pricing" },
   { label: "Process", href: "#process" },
-  { label: "Blog", href: "#blog" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -125,6 +186,7 @@ function Nav() {
     window.addEventListener("scroll", onScroll);
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
@@ -137,15 +199,16 @@ function Nav() {
             scrolled ? "glass shadow-[0_10px_40px_-20px_rgba(37,99,235,0.6)]" : ""
           }`}
         >
-          <a href="#top" className="flex items-center gap-2">
-            <span className="grid h-9 w-9 place-items-center rounded-xl gradient-brand text-white font-bold shadow-[0_10px_30px_-10px_rgba(124,58,237,0.7)]">
-              N
+          <a href="#top" className="flex items-center gap-2.5">
+            <span className="grid h-9 w-9 place-items-center rounded-xl gradient-brand text-white font-bold text-lg shadow-[0_10px_30px_-10px_rgba(124,58,237,0.7)]">
+              L
             </span>
             <span className="font-display text-lg font-semibold tracking-tight">
-              Nova<span className="text-white/40">.dev</span>
+              Lumen<span className="text-white/40"> Studio</span>
             </span>
           </a>
-          <nav className="hidden md:flex items-center gap-8">
+
+          <nav className="hidden md:flex items-center gap-7">
             {NAV.map((n) => (
               <a
                 key={n.href}
@@ -156,14 +219,16 @@ function Nav() {
               </a>
             ))}
           </nav>
+
           <div className="hidden md:block">
             <a
               href="#contact"
               className="inline-flex items-center gap-2 rounded-full gradient-brand px-4 py-2 text-sm font-medium text-white shadow-[0_10px_30px_-10px_rgba(37,99,235,0.7)] hover:opacity-95 transition"
             >
-              Hire Me <ArrowRight className="h-4 w-4" />
+              Get Free Quote <ArrowRight className="h-4 w-4" />
             </a>
           </div>
+
           <button
             className="md:hidden grid h-10 w-10 place-items-center rounded-xl glass"
             onClick={() => setOpen((v) => !v)}
@@ -172,6 +237,7 @@ function Nav() {
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
+
         <AnimatePresence>
           {open && (
             <motion.div
@@ -196,7 +262,7 @@ function Nav() {
                   onClick={() => setOpen(false)}
                   className="mt-2 inline-flex items-center justify-center gap-2 rounded-full gradient-brand px-4 py-2 text-sm font-medium"
                 >
-                  Hire Me <ArrowRight className="h-4 w-4" />
+                  Get Free Quote <ArrowRight className="h-4 w-4" />
                 </a>
               </div>
             </motion.div>
@@ -207,15 +273,169 @@ function Nav() {
   );
 }
 
-/* ---------------- Hero ---------------- */
+// ─── Hero Browser Mockup ──────────────────────────────────────────────────────
+
+function HeroBrowserMockup() {
+  return (
+    <motion.div
+      initial={{ opacity: 0, x: 40, y: 20 }}
+      animate={{ opacity: 1, x: 0, y: 0 }}
+      transition={{ duration: 0.9, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
+      className="relative hidden lg:block"
+    >
+      {/* Glow */}
+      <div className="absolute -inset-6 rounded-[2.5rem] bg-gradient-to-br from-[#2563EB]/25 to-[#7C3AED]/25 blur-3xl" />
+
+      {/* Browser window */}
+      <div className="relative glass gradient-border rounded-2xl overflow-hidden shadow-[0_40px_80px_-20px_rgba(37,99,235,0.35)]">
+        {/* Chrome bar */}
+        <div className="flex items-center gap-2 px-4 py-3 border-b border-white/5 bg-white/[0.03]">
+          <span className="h-2.5 w-2.5 rounded-full bg-red-500/70" />
+          <span className="h-2.5 w-2.5 rounded-full bg-yellow-500/70" />
+          <span className="h-2.5 w-2.5 rounded-full bg-green-500/70" />
+          <div className="ml-2 flex-1 rounded-full bg-white/5 px-3 py-1 text-[11px] text-white/30">
+            lumenstudio.dev/client-project
+          </div>
+        </div>
+
+        {/* Fake website content */}
+        <div className="bg-[#080C14]">
+          {/* Fake nav */}
+          <div className="flex items-center justify-between px-5 py-3 border-b border-white/[0.04]">
+            <div className="h-3 w-16 rounded-full bg-white/25" />
+            <div className="flex gap-3">
+              {[40, 30, 36, 28].map((w, i) => (
+                <div key={i} className="h-2 rounded-full bg-white/10" style={{ width: w }} />
+              ))}
+            </div>
+            <div className="h-6 w-20 rounded-full gradient-brand opacity-90" />
+          </div>
+
+          {/* Hero area */}
+          <div className="px-5 pt-5 pb-3">
+            <div className="h-2.5 w-3/4 rounded-full bg-gradient-to-r from-white/30 to-white/10 mb-2" />
+            <div className="h-2.5 w-1/2 rounded-full bg-gradient-to-r from-white/20 to-white/5 mb-1" />
+            <div className="h-2 w-2/3 rounded-full bg-white/8 mb-4" />
+            <div className="flex gap-2 mb-5">
+              <div className="h-7 w-24 rounded-full gradient-brand" />
+              <div className="h-7 w-24 rounded-full bg-white/10" />
+            </div>
+            {/* Mini stat cards */}
+            <div className="grid grid-cols-4 gap-2 mb-4">
+              {["200+", "150+", "8+", "15+"].map((v) => (
+                <div key={v} className="glass rounded-xl p-2 text-center">
+                  <div className="text-[10px] font-bold gradient-text">{v}</div>
+                  <div className="mt-1 h-1 w-full rounded-full bg-white/5" />
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Service cards */}
+          <div className="px-5 pb-5">
+            <div className="grid grid-cols-3 gap-2">
+              {[
+                "from-[#2563EB] to-[#7C3AED]",
+                "from-[#7C3AED] to-[#06B6D4]",
+                "from-[#06B6D4] to-[#2563EB]",
+              ].map((color, i) => (
+                <div key={i} className="glass rounded-xl p-3">
+                  <div className={`h-6 w-6 rounded-lg bg-gradient-to-br ${color} mb-2`} />
+                  <div className="h-1.5 w-14 rounded-full bg-white/20 mb-1.5" />
+                  <div className="space-y-1">
+                    <div className="h-1.5 w-full rounded-full bg-white/10" />
+                    <div className="h-1.5 w-4/5 rounded-full bg-white/8" />
+                    <div className="h-1.5 w-3/5 rounded-full bg-white/6" />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Floating metric badges */}
+      <motion.div
+        animate={{ y: [-5, 5, -5] }}
+        transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
+        className="absolute -top-5 -right-6 glass gradient-border rounded-2xl px-3.5 py-2.5 shadow-[0_10px_40px_-10px_rgba(124,58,237,0.5)]"
+      >
+        <div className="flex items-center gap-2.5">
+          <div className="grid h-8 w-8 place-items-center rounded-xl gradient-brand">
+            <TrendingUp className="h-4 w-4 text-white" />
+          </div>
+          <div>
+            <div className="text-xs font-semibold">+65% Traffic</div>
+            <div className="text-[10px] text-white/50">After launch</div>
+          </div>
+        </div>
+      </motion.div>
+
+      <motion.div
+        animate={{ y: [5, -5, 5] }}
+        transition={{ duration: 5.5, repeat: Infinity, ease: "easeInOut", delay: 0.8 }}
+        className="absolute -bottom-5 -left-6 glass gradient-border rounded-2xl px-3.5 py-2.5 shadow-[0_10px_40px_-10px_rgba(37,99,235,0.5)]"
+      >
+        <div className="flex items-center gap-2.5">
+          <div className="grid h-8 w-8 place-items-center rounded-xl bg-emerald-500/20 border border-emerald-500/30">
+            <Zap className="h-4 w-4 text-emerald-400" />
+          </div>
+          <div>
+            <div className="text-xs font-semibold">98 / 100</div>
+            <div className="text-[10px] text-white/50">Lighthouse Score</div>
+          </div>
+        </div>
+      </motion.div>
+
+      <motion.div
+        animate={{ y: [-3, 6, -3] }}
+        transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: 1.5 }}
+        className="absolute top-1/2 -right-8 glass gradient-border rounded-2xl px-3.5 py-2.5 shadow-[0_10px_40px_-10px_rgba(6,182,212,0.4)]"
+      >
+        <div className="flex items-center gap-2.5">
+          <div className="grid h-8 w-8 place-items-center rounded-xl bg-[#06B6D4]/20 border border-[#06B6D4]/30">
+            <Check className="h-4 w-4 text-[#06B6D4]" />
+          </div>
+          <div>
+            <div className="text-xs font-semibold">Mobile Ready</div>
+            <div className="text-[10px] text-white/50">All devices</div>
+          </div>
+        </div>
+      </motion.div>
+    </motion.div>
+  );
+}
+
+// ─── Hero ─────────────────────────────────────────────────────────────────────
 
 function Hero() {
+  const [statsVisible, setStatsVisible] = useState(false);
+  useEffect(() => {
+    const t = setTimeout(() => setStatsVisible(true), 600);
+    return () => clearTimeout(t);
+  }, []);
+
+  const s1 = useCountUp(200, statsVisible);
+  const s2 = useCountUp(150, statsVisible);
+  const s3 = useCountUp(8, statsVisible);
+  const s4 = useCountUp(15, statsVisible);
+
+  const stats = [
+    [s1, "+", "Websites Built"],
+    [s2, "+", "Happy Clients"],
+    [s3, "+", "Years Experience"],
+    [s4, "+", "Industries Served"],
+  ] as const;
+
   return (
-    <section id="top" className="relative overflow-hidden pt-36 pb-24 sm:pt-44 sm:pb-32">
+    <section
+      id="top"
+      className="relative overflow-hidden pt-36 pb-24 sm:pt-44 sm:pb-32"
+    >
       <div className="absolute inset-0 bg-mesh" />
       <div className="absolute inset-0 bg-grid opacity-40" />
       <div
-        className="absolute inset-0 opacity-30 mix-blend-screen"
+        className="absolute inset-0 opacity-20 mix-blend-screen"
         style={{
           backgroundImage: `url(${heroBg})`,
           backgroundSize: "cover",
@@ -223,360 +443,383 @@ function Hero() {
         }}
       />
       <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-[#0B0F19]" />
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7 }}
-          className="mx-auto max-w-4xl text-center"
-        >
-          <span className="inline-flex items-center gap-2 rounded-full glass px-4 py-1.5 text-xs font-medium tracking-wider uppercase text-white/80">
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
-            </span>
-            Available for new projects · 2026
-          </span>
-          <h1 className="mt-6 font-display text-5xl font-semibold leading-[1.05] tracking-tight sm:text-7xl lg:text-[5.5rem]">
-            <span className="gradient-text">I Build Modern Websites</span>
-            <br />
-            <span className="text-white">That Help Businesses </span>
-            <span
-              className="bg-clip-text text-transparent"
-              style={{ backgroundImage: "var(--gradient-brand)" }}
-            >
-              Grow
-            </span>
-          </h1>
-          <p className="mx-auto mt-6 max-w-2xl text-lg text-white/60 sm:text-xl">
-            I create fast, SEO-optimized websites, AI-powered solutions, and modern
-            digital experiences that convert visitors into customers.
-          </p>
-          <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
-            <a
-              href="#work"
-              className="group inline-flex items-center gap-2 rounded-full gradient-brand px-7 py-3.5 text-sm font-semibold text-white shadow-[0_20px_60px_-20px_rgba(124,58,237,0.7)] hover:scale-[1.02] transition-transform"
-            >
-              View My Work
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-            </a>
-            <a
-              href="#contact"
-              className="group inline-flex items-center gap-2 rounded-full glass px-7 py-3.5 text-sm font-semibold text-white hover:bg-white/10 transition"
-            >
-              Get a Free Quote
-              <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-            </a>
-          </div>
 
-          {/* Trust indicators */}
-          <div className="mt-16 grid grid-cols-2 sm:grid-cols-4 gap-4">
-            {[
-              ["120+", "Websites"],
-              ["80+", "Clients"],
-              ["6+", "Years"],
-              ["200+", "Projects"],
-            ].map(([v, l]) => (
-              <div
-                key={l}
-                className="glass gradient-border rounded-2xl px-4 py-4"
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
+        {/* Two-column on large screens */}
+        <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+          {/* Left: text content */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7 }}
+            className="text-center lg:text-left"
+          >
+            <span className="inline-flex items-center gap-2 rounded-full glass px-4 py-1.5 text-xs font-medium tracking-wider uppercase text-white/80">
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+              </span>
+              Now Accepting New Projects · 2026
+            </span>
+
+            <h1 className="mt-6 font-display text-5xl font-semibold leading-[1.05] tracking-tight sm:text-6xl xl:text-7xl">
+              <span className="gradient-text">We Build Websites</span>
+              <br />
+              <span className="text-white">That Grow </span>
+              <span
+                className="bg-clip-text text-transparent"
+                style={{ backgroundImage: "var(--gradient-brand)" }}
               >
-                <div className="font-display text-2xl font-semibold text-white">{v}</div>
-                <div className="text-xs uppercase tracking-widest text-white/50">{l}</div>
-              </div>
+                Businesses
+              </span>
+            </h1>
+
+            <p className="mt-6 max-w-xl text-lg text-white/60 sm:text-xl mx-auto lg:mx-0">
+              We create modern websites, AI-powered solutions, and digital
+              experiences that help businesses across every industry grow online.
+            </p>
+
+            <div className="mt-10 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+              <a
+                href="#portfolio"
+                className="group inline-flex items-center gap-2 rounded-full gradient-brand px-7 py-3.5 text-sm font-semibold text-white shadow-[0_20px_60px_-20px_rgba(124,58,237,0.7)] hover:scale-[1.02] transition-transform"
+              >
+                View Portfolio
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              </a>
+              <a
+                href="#contact"
+                className="group inline-flex items-center gap-2 rounded-full glass px-7 py-3.5 text-sm font-semibold text-white hover:bg-white/10 transition"
+              >
+                Get Free Quote
+                <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              </a>
+            </div>
+
+            {/* Animated stats */}
+            <div className="mt-12 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4 gap-3">
+              {stats.map(([v, s, l]) => (
+                <div key={l} className="glass gradient-border rounded-2xl px-3 py-3.5 text-center">
+                  <div className="font-display text-2xl font-semibold gradient-text">
+                    {v}
+                    {s}
+                  </div>
+                  <div className="mt-0.5 text-[11px] uppercase tracking-widest text-white/45">
+                    {l}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </motion.div>
+
+          {/* Right: browser mockup */}
+          <HeroBrowserMockup />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ─── Client Logos Strip ───────────────────────────────────────────────────────
+
+const CLIENTS = [
+  "Nexus Corp", "Aurora Capital", "Bright Academy", "MedCare Group",
+  "La Bella Cucina", "Grand Palms", "Hope Foundation", "TechVentures",
+  "Premier Law", "StyleHaven", "Horizon Realty", "BuildRight",
+  "Global Travel Co", "City Church", "FashionForward", "Capital Finance",
+];
+
+function ClientLogos() {
+  return (
+    <section className="relative py-10 overflow-hidden border-y border-white/5">
+      <p className="mb-6 text-center text-xs uppercase tracking-widest text-white/30">
+        Trusted by businesses across every industry
+      </p>
+      <div className="overflow-hidden">
+        <div className="animate-marquee flex gap-12 whitespace-nowrap">
+          {[...CLIENTS, ...CLIENTS].map((name, i) => (
+            <span
+              key={i}
+              className="inline-flex items-center gap-2.5 text-sm font-medium text-white/35 hover:text-white/65 transition shrink-0"
+            >
+              <span className="h-1 w-1 rounded-full bg-[#7C3AED]" />
+              {name}
+            </span>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ─── About ────────────────────────────────────────────────────────────────────
+
+function About() {
+  return (
+    <section id="about" className="relative py-24 sm:py-32">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6">
+        <div className="grid gap-14 lg:grid-cols-2 items-center lg:gap-20">
+          {/* Left: text */}
+          <motion.div {...fadeUp}>
+            <span className="text-xs uppercase tracking-widest text-[#06B6D4]">
+              About Us
+            </span>
+            <h2 className="mt-3 font-display text-4xl font-semibold sm:text-5xl">
+              A team obsessed with{" "}
+              <span className="gradient-text">digital excellence</span>
+            </h2>
+            <p className="mt-6 text-white/60 text-lg leading-relaxed">
+              Lumen Studio is a full-service web design agency helping businesses
+              across every industry build a powerful online presence. We combine
+              strategic thinking, premium design, and modern technology to create
+              websites that don't just look great — they generate real results.
+            </p>
+            <p className="mt-4 text-white/60 leading-relaxed">
+              From solo entrepreneurs to large corporations, we've helped 150+
+              clients transform their digital presence and grow their revenue
+              through world-class websites, SEO, and AI-powered solutions.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              {[
+                "SEO Built-In",
+                "Mobile First",
+                "AI Ready",
+                "Results Driven",
+              ].map((tag) => (
+                <span
+                  key={tag}
+                  className="flex items-center gap-2 glass rounded-full px-4 py-2 text-sm font-medium"
+                >
+                  <Check className="h-3.5 w-3.5 text-[#7C3AED]" />
+                  {tag}
+                </span>
+              ))}
+            </div>
+            <div className="mt-8 flex flex-wrap gap-4">
+              <a
+                href="#portfolio"
+                className="inline-flex items-center gap-2 rounded-full gradient-brand px-6 py-3 text-sm font-semibold shadow-[0_10px_40px_-10px_rgba(124,58,237,0.6)] hover:scale-[1.02] transition-transform"
+              >
+                See Our Work <ArrowRight className="h-4 w-4" />
+              </a>
+              <a
+                href="#contact"
+                className="inline-flex items-center gap-2 rounded-full glass px-6 py-3 text-sm font-semibold hover:bg-white/10 transition"
+              >
+                Get Free Quote <ArrowUpRight className="h-4 w-4" />
+              </a>
+            </div>
+          </motion.div>
+
+          {/* Right: animated stat grid */}
+          <div className="grid grid-cols-2 gap-4">
+            {[
+              { value: 200, suffix: "+", label: "Websites Built" },
+              { value: 150, suffix: "+", label: "Happy Clients" },
+              { value: 8, suffix: "+", label: "Years Experience" },
+              { value: 15, suffix: "+", label: "Industries Served" },
+            ].map((s) => (
+              <AnimatedStat key={s.label} {...s} />
             ))}
           </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ─── Services ─────────────────────────────────────────────────────────────────
+
+const WEBSITE_TYPES = [
+  { icon: Building2, title: "Business Websites", desc: "Professional online presence for SMEs and local businesses.", color: "from-[#2563EB] to-[#7C3AED]" },
+  { icon: Briefcase, title: "Corporate Websites", desc: "Enterprise-grade sites with advanced content and integrations.", color: "from-[#7C3AED] to-[#06B6D4]" },
+  { icon: Home, title: "Real Estate Websites", desc: "Property listings, virtual tours, and lead capture systems.", color: "from-[#06B6D4] to-[#2563EB]" },
+  { icon: GraduationCap, title: "School Websites", desc: "Modern educational portals for schools, colleges, and academies.", color: "from-[#2563EB] to-[#06B6D4]" },
+  { icon: Heart, title: "Hospital Websites", desc: "Healthcare portals with appointment booking and patient info.", color: "from-[#7C3AED] to-[#2563EB]" },
+  { icon: Globe, title: "NGO Websites", desc: "Impact-driven sites that inspire donations and community action.", color: "from-[#06B6D4] to-[#7C3AED]" },
+  { icon: Utensils, title: "Restaurant Websites", desc: "Menus, reservations, and online food ordering platforms.", color: "from-[#2563EB] to-[#7C3AED]" },
+  { icon: Bed, title: "Hotel Websites", desc: "Booking engines, room galleries, and guest experience portals.", color: "from-[#7C3AED] to-[#06B6D4]" },
+  { icon: Landmark, title: "Church Websites", desc: "Faith community sites with sermon streaming and event calendars.", color: "from-[#06B6D4] to-[#2563EB]" },
+  { icon: Code2, title: "Portfolio Websites", desc: "Stunning portfolios for creatives, freelancers, and agencies.", color: "from-[#2563EB] to-[#06B6D4]" },
+  { icon: Target, title: "Landing Pages", desc: "High-converting pages engineered around one clear goal.", color: "from-[#7C3AED] to-[#2563EB]" },
+  { icon: ShoppingCart, title: "E-commerce Stores", desc: "Full-featured online stores with payments and inventory.", color: "from-[#06B6D4] to-[#7C3AED]" },
+  { icon: Cpu, title: "AI-Powered Websites", desc: "Sites with built-in AI chat, search, and smart automation.", color: "from-[#2563EB] to-[#7C3AED]" },
+  { icon: Hammer, title: "Custom Web Apps", desc: "Tailored web applications built for unique business workflows.", color: "from-[#7C3AED] to-[#06B6D4]" },
+];
+
+const ADD_ON_SERVICES = [
+  { icon: Search, title: "SEO Optimization", desc: "Rank higher and get found by the right customers every day." },
+  { icon: PenTool, title: "Website Redesign", desc: "Transform your outdated site into a high-performing asset." },
+  { icon: Wrench, title: "Website Maintenance", desc: "Monthly plans to keep your site fast, secure, and updated." },
+  { icon: Bot, title: "AI Chatbots", desc: "24/7 automated customer support and lead capture powered by AI." },
+  { icon: MessageCircle, title: "WhatsApp Integration", desc: "Connect your website to WhatsApp for instant lead capture." },
+  { icon: Rocket, title: "Hosting", desc: "Fast, reliable, secure hosting with 99.9% uptime guarantee." },
+  { icon: Zap, title: "Performance Optimization", desc: "Achieve Lighthouse 95+ scores and Core Web Vitals excellence." },
+];
+
+function Services() {
+  const [showAll, setShowAll] = useState(false);
+  const visible = showAll ? WEBSITE_TYPES : WEBSITE_TYPES.slice(0, 8);
+
+  return (
+    <section id="services" className="relative py-24 sm:py-32">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6">
+        <SectionHeader
+          eyebrow="What We Build"
+          title="Websites for every industry"
+          subtitle="From corporate portals to AI-powered platforms — we design and build websites that perform, convert, and impress."
+        />
+
+        <div className="mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {visible.map((s, i) => (
+            <motion.div
+              key={s.title}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: (i % 8) * 0.07 }}
+              whileHover={{ y: -6 }}
+              className="group relative glass gradient-border rounded-3xl p-6 overflow-hidden"
+            >
+              <div
+                className={`absolute -top-16 -right-16 h-48 w-48 rounded-full bg-gradient-to-br ${s.color} opacity-15 blur-3xl transition group-hover:opacity-30`}
+              />
+              <div
+                className={`inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br ${s.color} shadow-[0_8px_24px_-8px_rgba(124,58,237,0.6)]`}
+              >
+                <s.icon className="h-5 w-5 text-white" />
+              </div>
+              <h3 className="mt-4 font-display text-base font-semibold">{s.title}</h3>
+              <p className="mt-2 text-sm text-white/55 leading-relaxed">{s.desc}</p>
+              <a
+                href="#contact"
+                className="mt-4 inline-flex items-center gap-1 text-xs text-[#7C3AED] hover:text-white transition"
+              >
+                Build Similar <ArrowRight className="h-3 w-3" />
+              </a>
+            </motion.div>
+          ))}
+        </div>
+
+        {!showAll && (
+          <div className="mt-8 text-center">
+            <button
+              onClick={() => setShowAll(true)}
+              className="inline-flex items-center gap-2 rounded-full glass px-6 py-3 text-sm font-medium text-white/70 hover:text-white hover:bg-white/10 transition"
+            >
+              See All 14 Website Types <ChevronDown className="h-4 w-4" />
+            </button>
+          </div>
+        )}
+
+        <div className="mt-20">
+          <h3 className="mb-8 text-center font-display text-2xl font-semibold gradient-text">
+            Additional Services
+          </h3>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {ADD_ON_SERVICES.map((s, i) => (
+              <motion.div
+                key={s.title}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.06 }}
+                className="flex gap-4 glass rounded-2xl p-4 hover:bg-white/5 transition"
+              >
+                <div className="shrink-0 grid h-10 w-10 place-items-center rounded-xl gradient-brand">
+                  <s.icon className="h-4 w-4 text-white" />
+                </div>
+                <div>
+                  <div className="font-medium text-sm">{s.title}</div>
+                  <div className="mt-1 text-xs text-white/50 leading-relaxed">{s.desc}</div>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+
+        <motion.div {...fadeUp} className="mt-16 text-center">
+          <a
+            href="#contact"
+            className="inline-flex items-center gap-2 rounded-full gradient-brand px-8 py-3.5 text-sm font-semibold text-white shadow-[0_20px_60px_-20px_rgba(124,58,237,0.7)] hover:scale-[1.02] transition-transform"
+          >
+            Get a Free Consultation <ArrowRight className="h-4 w-4" />
+          </a>
         </motion.div>
       </div>
     </section>
   );
 }
 
-/* ---------------- About ---------------- */
+// ─── Portfolio ────────────────────────────────────────────────────────────────
 
-function About() {
-  const ref = useRef<HTMLDivElement>(null);
-  const [inView, setInView] = useState(false);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const io = new IntersectionObserver(
-      ([e]) => e.isIntersecting && setInView(true),
-      { threshold: 0.3 }
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-  const stats = [
-    { label: "Websites Built", value: 120 },
-    { label: "Happy Clients", value: 85 },
-    { label: "Years Experience", value: 6 },
-    { label: "Projects Completed", value: 210 },
-  ];
-  return (
-    <section id="about" ref={ref} className="relative py-24 sm:py-32">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <div className="grid gap-14 lg:grid-cols-2 lg:gap-20 items-center">
-          <motion.div {...fadeUp} className="relative">
-            <div className="absolute -inset-4 rounded-[2rem] gradient-brand opacity-30 blur-2xl" />
-            <div className="relative glass gradient-border overflow-hidden rounded-[2rem] p-2">
-              <img
-                src={profile}
-                alt="Portrait of Nova Ryder, freelance web developer"
-                width={800}
-                height={800}
-                loading="lazy"
-                className="w-full rounded-[1.75rem] object-cover aspect-square"
-              />
-            </div>
-            <div className="absolute -bottom-6 -right-6 glass rounded-2xl p-4 animate-float">
-              <div className="flex items-center gap-3">
-                <div className="grid h-10 w-10 place-items-center rounded-xl gradient-brand">
-                  <Rocket className="h-5 w-5" />
-                </div>
-                <div>
-                  <div className="text-sm font-semibold">Shipping since 2019</div>
-                  <div className="text-xs text-white/50">Global remote studio</div>
-                </div>
-              </div>
-            </div>
-          </motion.div>
-          <motion.div {...fadeUp}>
-            <span className="text-xs uppercase tracking-widest text-[#06B6D4]">About Me</span>
-            <h2 className="mt-3 font-display text-4xl font-semibold sm:text-5xl">
-              A senior developer for{" "}
-              <span className="gradient-text">people who care about details</span>.
-            </h2>
-            <p className="mt-6 text-white/60 text-lg leading-relaxed">
-              I'm a passionate Web Developer, SEO Specialist, and AI Developer who helps
-              businesses establish a strong online presence through beautiful websites,
-              search engine optimization, and AI automation.
-            </p>
-            <div className="mt-8 grid grid-cols-2 gap-4">
-              {stats.map((s) => (
-                <StatCard key={s.label} label={s.label} value={s.value} inView={inView} />
-              ))}
-            </div>
-          </motion.div>
-        </div>
-      </div>
-    </section>
-  );
-}
+type Industry =
+  | "All" | "Corporate" | "Real Estate" | "Education" | "Healthcare"
+  | "Restaurant" | "Hotel" | "Church" | "NGO" | "E-Commerce"
+  | "Technology" | "Finance" | "Beauty";
 
-function StatCard({
-  label,
-  value,
-  inView,
-}: {
-  label: string;
-  value: number;
-  inView: boolean;
-}) {
-  const n = useCountUp(value, inView);
-  return (
-    <div className="glass gradient-border rounded-2xl p-5">
-      <div className="font-display text-3xl font-semibold gradient-text">
-        {n}
-        <span className="text-white/60">+</span>
-      </div>
-      <div className="mt-1 text-xs uppercase tracking-widest text-white/50">{label}</div>
-    </div>
-  );
-}
-
-/* ---------------- Services ---------------- */
-
-const SERVICES = [
-  {
-    icon: Code2,
-    title: "Website Development",
-    color: "from-[#2563EB] to-[#7C3AED]",
-    items: [
-      "Business Websites",
-      "Company Websites",
-      "Landing Pages",
-      "Portfolio Websites",
-      "E-commerce Stores",
-    ],
-  },
-  {
-    icon: Search,
-    title: "SEO Services",
-    color: "from-[#7C3AED] to-[#06B6D4]",
-    items: [
-      "Technical SEO",
-      "On-page SEO",
-      "Website Speed Optimization",
-      "Google Search Console Setup",
-      "Analytics Integration",
-    ],
-  },
-  {
-    icon: Bot,
-    title: "AI Solutions",
-    color: "from-[#06B6D4] to-[#2563EB]",
-    items: [
-      "AI Chatbots",
-      "WhatsApp Automation",
-      "Business AI Assistants",
-      "Workflow Automation",
-    ],
-  },
-  {
-    icon: Wrench,
-    title: "Maintenance",
-    color: "from-[#2563EB] to-[#06B6D4]",
-    items: [
-      "Website Updates",
-      "Security",
-      "Hosting",
-      "Performance Optimization",
-    ],
-  },
-];
-
-function Services() {
-  return (
-    <section id="services" className="relative py-24 sm:py-32">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <SectionHeader
-          eyebrow="Services"
-          title="Everything you need to grow online"
-          subtitle="From pixel-perfect websites to AI-powered automations — a full-stack partner for your digital growth."
-        />
-        <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {SERVICES.map((s, i) => (
-            <motion.div
-              key={s.title}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: i * 0.08 }}
-              whileHover={{ y: -6 }}
-              className="group relative glass gradient-border rounded-3xl p-6 overflow-hidden"
-            >
-              <div
-                className={`absolute -top-16 -right-16 h-48 w-48 rounded-full bg-gradient-to-br ${s.color} opacity-20 blur-3xl transition group-hover:opacity-40`}
-              />
-              <div
-                className={`inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br ${s.color} shadow-[0_10px_30px_-10px_rgba(124,58,237,0.7)]`}
-              >
-                <s.icon className="h-6 w-6 text-white" />
-              </div>
-              <h3 className="mt-5 font-display text-xl font-semibold">{s.title}</h3>
-              <ul className="mt-4 space-y-2 text-sm text-white/60">
-                {s.items.map((it) => (
-                  <li key={it} className="flex items-start gap-2">
-                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gradient-to-r from-[#2563EB] to-[#7C3AED]" />
-                    {it}
-                  </li>
-                ))}
-              </ul>
-            </motion.div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ---------------- Portfolio ---------------- */
-
-type Cat = "All" | "Websites" | "SEO" | "AI Projects";
 const PROJECTS: {
   title: string;
+  industry: Exclude<Industry, "All">;
   desc: string;
   img: string;
   tech: string[];
-  cat: Exclude<Cat, "All">;
-  demo: string;
-  repo: string;
+  features: string[];
 }[] = [
-  {
-    title: "Nimbus SaaS",
-    desc: "High-converting SaaS landing page and dashboard with a full CMS-backed marketing site.",
-    img: p1,
-    tech: ["Next.js", "Tailwind", "Framer Motion"],
-    cat: "Websites",
-    demo: "#",
-    repo: "#",
-  },
-  {
-    title: "Aurora Store",
-    desc: "Boutique e-commerce with headless CMS, Stripe checkout and lightning-fast product pages.",
-    img: p2,
-    tech: ["React", "Shopify", "TypeScript"],
-    cat: "Websites",
-    demo: "#",
-    repo: "#",
-  },
-  {
-    title: "Copilot Assistant",
-    desc: "Custom AI assistant with OpenAI + retrieval, deployed as an embeddable web widget.",
-    img: p3,
-    tech: ["OpenAI", "Node.js", "Vector DB"],
-    cat: "AI Projects",
-    demo: "#",
-    repo: "#",
-  },
-  {
-    title: "RankLab SEO",
-    desc: "Technical SEO overhaul: +180% organic traffic and top-3 rankings on 40 keywords.",
-    img: p4,
-    tech: ["SEO", "Analytics", "Core Web Vitals"],
-    cat: "SEO",
-    demo: "#",
-    repo: "#",
-  },
-  {
-    title: "Atelier Portfolio",
-    desc: "Editorial-grade portfolio for a design studio with motion-driven storytelling.",
-    img: p5,
-    tech: ["Next.js", "GSAP", "MDX"],
-    cat: "Websites",
-    demo: "#",
-    repo: "#",
-  },
-  {
-    title: "WhatsApp Flow",
-    desc: "AI-powered WhatsApp automation handling lead intake, FAQs and CRM sync 24/7.",
-    img: p6,
-    tech: ["WhatsApp API", "Python", "OpenAI"],
-    cat: "AI Projects",
-    demo: "#",
-    repo: "#",
-  },
+  { title: "Nexus Group", industry: "Corporate", desc: "Full corporate website with investor portal, careers section, and multilingual support.", img: p1, tech: ["Next.js", "TypeScript", "Tailwind"], features: ["Multilingual", "CMS Integration", "Job Board"] },
+  { title: "Horizon Properties", industry: "Real Estate", desc: "Property listing platform with virtual tours, map search, and automated lead capture.", img: p2, tech: ["React", "Google Maps", "Strapi CMS"], features: ["Property Search", "Virtual Tours", "Lead Automation"] },
+  { title: "Bright Academy", industry: "Education", desc: "School portal with e-learning modules, parent dashboard, and event calendar.", img: p3, tech: ["Next.js", "LMS", "Tailwind"], features: ["E-Learning", "Parent Portal", "Event Calendar"] },
+  { title: "MedCare Clinic", industry: "Healthcare", desc: "Healthcare website with online booking, doctor profiles, and patient portal.", img: p4, tech: ["React", "Booking API", "Node.js"], features: ["Appointment Booking", "Doctor Profiles", "Patient Portal"] },
+  { title: "La Bella Cucina", industry: "Restaurant", desc: "Restaurant website with online menu, table reservations, and food ordering.", img: p5, tech: ["React", "Stripe", "Tailwind"], features: ["Online Menu", "Reservations", "Food Ordering"] },
+  { title: "Grand Palms Resort", industry: "Hotel", desc: "Luxury hotel website with room booking engine, gallery, and AI concierge.", img: p6, tech: ["Next.js", "Booking Engine", "Framer Motion"], features: ["Room Booking", "Photo Gallery", "AI Concierge"] },
+  { title: "Grace City Church", industry: "Church", desc: "Modern church website with sermon streaming, event calendar, and online giving.", img: p1, tech: ["React", "Vimeo API", "Tailwind"], features: ["Sermon Streaming", "Event Calendar", "Online Giving"] },
+  { title: "Hope Foundation", industry: "NGO", desc: "NGO website with donation gateway, impact reports, and volunteer portal.", img: p2, tech: ["Next.js", "Stripe", "Sanity CMS"], features: ["Donation Gateway", "Impact Reports", "Volunteer Portal"] },
+  { title: "StyleHaven", industry: "E-Commerce", desc: "Fashion e-commerce store with 500+ SKUs, Stripe checkout, and loyalty program.", img: p3, tech: ["Next.js", "Shopify", "TypeScript"], features: ["500+ Products", "Stripe Checkout", "Loyalty Program"] },
+  { title: "TechVentures", industry: "Technology", desc: "SaaS platform website with interactive demos, pricing table, and AI onboarding.", img: p4, tech: ["React", "Framer Motion", "OpenAI"], features: ["Interactive Demo", "Pricing Table", "AI Onboarding"] },
+  { title: "Capital Finance", industry: "Finance", desc: "Financial advisory website with client portal, calculators, and compliance pages.", img: p5, tech: ["Next.js", "TypeScript", "Tailwind"], features: ["Client Portal", "Calculators", "Compliance Ready"] },
+  { title: "Glow Beauty Studio", industry: "Beauty", desc: "Beauty salon website with online booking, service menu, and before/after gallery.", img: p6, tech: ["React", "Booking System", "Tailwind"], features: ["Online Booking", "Service Menu", "Before/After Gallery"] },
 ];
 
-function Portfolio2() {
-  const [cat, setCat] = useState<Cat>("All");
-  const filtered = cat === "All" ? PROJECTS : PROJECTS.filter((p) => p.cat === cat);
-  const cats: Cat[] = ["All", "Websites", "SEO", "AI Projects"];
+const INDUSTRIES: Industry[] = [
+  "All", "Corporate", "Real Estate", "Education", "Healthcare",
+  "Restaurant", "Hotel", "Church", "NGO", "E-Commerce",
+  "Technology", "Finance", "Beauty",
+];
+
+function Portfolio() {
+  const [active, setActive] = useState<Industry>("All");
+  const filtered =
+    active === "All" ? PROJECTS : PROJECTS.filter((p) => p.industry === active);
+
   return (
-    <section id="work" className="relative py-24 sm:py-32">
+    <section id="portfolio" className="relative py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <SectionHeader
-          eyebrow="Selected Work"
-          title="Projects that shipped and scaled"
-          subtitle="A handpicked selection of recent client work across web, SEO and AI."
+          eyebrow="Our Work"
+          title="Built for every industry"
+          subtitle="Explore our portfolio across different sectors. Every project is custom-designed to convert and impress."
         />
-        <div className="mt-10 flex flex-wrap justify-center gap-2">
-          {cats.map((c) => (
-            <button
-              key={c}
-              onClick={() => setCat(c)}
-              className={`rounded-full px-4 py-2 text-sm transition ${
-                cat === c
-                  ? "gradient-brand text-white shadow-[0_10px_30px_-10px_rgba(124,58,237,0.7)]"
-                  : "glass text-white/70 hover:text-white"
-              }`}
-            >
-              {c}
-            </button>
-          ))}
+
+        {/* Horizontally scrollable filter row — no wrap on mobile */}
+        <div className="mt-10 overflow-x-auto scrollbar-hide -mx-4 px-4 sm:mx-0 sm:px-0">
+          <div className="flex gap-2 pb-2 sm:flex-wrap sm:justify-center min-w-max sm:min-w-0">
+            {INDUSTRIES.map((ind) => (
+              <button
+                key={ind}
+                onClick={() => setActive(ind)}
+                className={`shrink-0 rounded-full px-4 py-2 text-sm transition ${
+                  active === ind
+                    ? "gradient-brand text-white shadow-[0_10px_30px_-10px_rgba(124,58,237,0.7)]"
+                    : "glass text-white/70 hover:text-white"
+                }`}
+              >
+                {ind}
+              </button>
+            ))}
+          </div>
         </div>
-        <motion.div layout className="mt-12 grid gap-6 md:grid-cols-2">
+
+        <motion.div layout className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           <AnimatePresence mode="popLayout">
             {filtered.map((p, i) => (
               <motion.article
@@ -587,47 +830,62 @@ function Portfolio2() {
                 exit={{ opacity: 0, y: -20 }}
                 transition={{ duration: 0.4, delay: i * 0.05 }}
                 whileHover={{ y: -6 }}
-                className="group relative glass gradient-border overflow-hidden rounded-3xl p-3"
+                className="group relative glass gradient-border overflow-hidden rounded-3xl"
               >
-                <div className="relative overflow-hidden rounded-2xl">
+                <div className="relative overflow-hidden">
                   <img
                     src={p.img}
                     alt={p.title}
-                    width={1200}
-                    height={800}
+                    width={800}
+                    height={500}
                     loading="lazy"
-                    className="aspect-[3/2] w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    className="aspect-[16/10] w-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0B0F19] via-transparent to-transparent" />
                   <span className="absolute top-3 left-3 rounded-full glass px-3 py-1 text-[11px] uppercase tracking-widest">
-                    {p.cat}
+                    {p.industry}
                   </span>
                 </div>
-                <div className="p-4">
-                  <h3 className="font-display text-xl font-semibold">{p.title}</h3>
+
+                <div className="p-5">
+                  <h3 className="font-display text-lg font-semibold">{p.title}</h3>
                   <p className="mt-2 text-sm text-white/60">{p.desc}</p>
-                  <div className="mt-4 flex flex-wrap gap-2">
+
+                  <div className="mt-3 flex flex-wrap gap-1.5">
+                    {p.features.map((f) => (
+                      <span
+                        key={f}
+                        className="flex items-center gap-1 rounded-full bg-white/5 px-2.5 py-0.5 text-[11px] text-white/60"
+                      >
+                        <Check className="h-3 w-3 text-[#7C3AED]" />
+                        {f}
+                      </span>
+                    ))}
+                  </div>
+
+                  <div className="mt-3 flex flex-wrap gap-1.5">
                     {p.tech.map((t) => (
                       <span
                         key={t}
-                        className="rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] text-white/70"
+                        className="rounded-full border border-white/10 bg-white/5 px-2.5 py-0.5 text-[11px] text-white/50"
                       >
                         {t}
                       </span>
                     ))}
                   </div>
-                  <div className="mt-5 flex flex-wrap gap-2">
+
+                  <div className="mt-5 flex gap-2">
                     <a
-                      href={p.demo}
-                      className="inline-flex items-center gap-1.5 rounded-full gradient-brand px-4 py-2 text-xs font-semibold"
+                      href="#contact"
+                      className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-full gradient-brand px-4 py-2 text-xs font-semibold"
                     >
-                      Live Demo <ExternalLink className="h-3.5 w-3.5" />
+                      Build Similar <ArrowRight className="h-3.5 w-3.5" />
                     </a>
                     <a
-                      href={p.repo}
+                      href="#"
                       className="inline-flex items-center gap-1.5 rounded-full glass px-4 py-2 text-xs font-semibold hover:bg-white/10"
                     >
-                      GitHub <Github className="h-3.5 w-3.5" />
+                      Preview <ExternalLink className="h-3.5 w-3.5" />
                     </a>
                   </div>
                 </div>
@@ -635,63 +893,110 @@ function Portfolio2() {
             ))}
           </AnimatePresence>
         </motion.div>
+
+        <motion.div {...fadeUp} className="mt-16 text-center">
+          <p className="text-white/50 text-sm mb-4">
+            Don't see your industry? We build websites for every niche.
+          </p>
+          <a
+            href="#contact"
+            className="inline-flex items-center gap-2 rounded-full gradient-brand px-8 py-3.5 text-sm font-semibold shadow-[0_20px_60px_-20px_rgba(124,58,237,0.7)] hover:scale-[1.02] transition-transform"
+          >
+            Discuss Your Project <ArrowRight className="h-4 w-4" />
+          </a>
+        </motion.div>
       </div>
     </section>
   );
 }
 
-/* ---------------- Skills ---------------- */
+// ─── CTA Banner ───────────────────────────────────────────────────────────────
 
-const SKILLS = [
-  { name: "HTML", v: 98 },
-  { name: "CSS", v: 96 },
-  { name: "JavaScript", v: 95 },
-  { name: "TypeScript", v: 92 },
-  { name: "React", v: 95 },
-  { name: "Next.js", v: 93 },
-  { name: "Tailwind CSS", v: 96 },
-  { name: "Node.js", v: 88 },
-  { name: "Python", v: 82 },
-  { name: "SEO", v: 94 },
-  { name: "Google Analytics", v: 90 },
-  { name: "GitHub", v: 92 },
-  { name: "Cloudflare", v: 85 },
-  { name: "AI Automation", v: 90 },
-  { name: "OpenAI APIs", v: 92 },
-  { name: "WhatsApp API", v: 86 },
+function CTABanner() {
+  return (
+    <section className="relative py-20 overflow-hidden">
+      <div className="absolute inset-0 bg-gradient-to-r from-[#2563EB]/15 via-[#7C3AED]/20 to-[#06B6D4]/15" />
+      <div className="absolute inset-0 bg-grid opacity-20" />
+      <div className="absolute inset-y-0 left-0 w-1 gradient-brand" />
+      <div className="absolute inset-y-0 right-0 w-1 gradient-brand" />
+      <div className="relative mx-auto max-w-4xl px-4 sm:px-6 text-center">
+        <motion.div {...fadeUp}>
+          <span className="inline-flex items-center gap-2 rounded-full glass px-3 py-1 text-xs font-medium tracking-wider uppercase text-white/70 mb-6">
+            <Sparkles className="h-3.5 w-3.5 text-[#7C3AED]" />
+            Free Consultation
+          </span>
+          <h2 className="font-display text-3xl font-semibold sm:text-4xl lg:text-5xl">
+            Ready to build your{" "}
+            <span className="gradient-text">dream website?</span>
+          </h2>
+          <p className="mt-4 text-lg text-white/60 max-w-2xl mx-auto">
+            Join 150+ businesses that trust Lumen Studio to grow their online
+            presence. Tell us your idea — we'll respond with a free plan within
+            24 hours.
+          </p>
+          <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
+            <a
+              href="#contact"
+              className="group inline-flex items-center gap-2 rounded-full gradient-brand px-8 py-3.5 text-sm font-semibold shadow-[0_20px_60px_-20px_rgba(124,58,237,0.7)] hover:scale-[1.02] transition-transform"
+            >
+              Get Free Quote <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
+            </a>
+            <a
+              href="https://wa.me/10000000000"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex items-center gap-2 rounded-full bg-emerald-500/20 border border-emerald-500/30 px-8 py-3.5 text-sm font-semibold text-emerald-400 hover:bg-emerald-500/30 transition"
+            >
+              <MessageCircle className="h-4 w-4" />
+              Chat on WhatsApp
+            </a>
+          </div>
+        </motion.div>
+      </div>
+    </section>
+  );
+}
+
+// ─── Why Choose Us ────────────────────────────────────────────────────────────
+
+const WHY_US = [
+  { icon: Zap, title: "Lightning Fast", desc: "Every site ships with 95+ Lighthouse scores and Core Web Vitals optimized for speed." },
+  { icon: Search, title: "SEO Ready", desc: "Technical SEO, semantic markup, sitemaps, and schema markup built in from day one." },
+  { icon: Shield, title: "Fully Responsive", desc: "Pixel-perfect on every screen — desktop, tablet, and mobile, every time." },
+  { icon: ShieldCheck, title: "Secure & Safe", desc: "SSL, security headers, firewalls, and proactive vulnerability monitoring included." },
+  { icon: Award, title: "Premium Design", desc: "World-class UI/UX that reflects your brand and instantly impresses your visitors." },
+  { icon: TrendingUp, title: "Built to Scale", desc: "Architecture designed to grow with your business — from launch to enterprise." },
+  { icon: Cpu, title: "AI Ready", desc: "Optional AI chatbots, smart search, and automation integrations available." },
+  { icon: DollarSign, title: "Affordable Pricing", desc: "Premium quality at fair prices. Fixed quotes, no hidden fees, no surprises." },
+  { icon: LifeBuoy, title: "Reliable Support", desc: "Dedicated post-launch support team ready for questions, updates, and emergencies." },
 ];
 
-function Skills() {
+function WhyChooseUs() {
   return (
-    <section id="skills" className="relative py-24 sm:py-32">
+    <section id="why-us" className="relative py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <SectionHeader
-          eyebrow="Skills"
-          title="A modern, battle-tested stack"
-          subtitle="The tools I reach for daily to design, build and grow digital products."
+          eyebrow="Why Lumen Studio"
+          title="Built to a different standard"
+          subtitle="We don't just build websites — we build digital assets that work for your business 24/7."
         />
-        <div className="mt-14 grid gap-6 md:grid-cols-2">
-          {SKILLS.map((s, i) => (
+        <div className="mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {WHY_US.map((item, i) => (
             <motion.div
-              key={s.name}
-              initial={{ opacity: 0, y: 20 }}
+              key={item.title}
+              initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: i * 0.03 }}
-              className="glass rounded-2xl px-5 py-4"
+              transition={{ duration: 0.5, delay: i * 0.07 }}
+              whileHover={{ y: -4 }}
+              className="group glass gradient-border rounded-3xl p-6 flex gap-4"
             >
-              <div className="flex items-center justify-between text-sm">
-                <span className="font-medium">{s.name}</span>
-                <span className="text-white/50">{s.v}%</span>
+              <div className="shrink-0 grid h-12 w-12 place-items-center rounded-2xl gradient-brand shadow-[0_8px_24px_-8px_rgba(124,58,237,0.7)]">
+                <item.icon className="h-5 w-5 text-white" />
               </div>
-              <div className="mt-3 h-1.5 rounded-full bg-white/5 overflow-hidden">
-                <motion.div
-                  initial={{ width: 0 }}
-                  whileInView={{ width: `${s.v}%` }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 1.2, ease: "easeOut" }}
-                  className="h-full rounded-full gradient-brand"
-                />
+              <div>
+                <h3 className="font-display text-base font-semibold">{item.title}</h3>
+                <p className="mt-1.5 text-sm text-white/55 leading-relaxed">{item.desc}</p>
               </div>
             </motion.div>
           ))}
@@ -701,16 +1006,157 @@ function Skills() {
   );
 }
 
-/* ---------------- Process ---------------- */
+// ─── Pricing ──────────────────────────────────────────────────────────────────
+
+const PLANS = [
+  {
+    name: "Starter",
+    price: "$800",
+    note: "starting from",
+    desc: "Perfect for small businesses, startups, and personal brands.",
+    highlight: false,
+    color: "from-[#2563EB] to-[#7C3AED]",
+    features: [
+      "Up to 5 pages",
+      "Mobile-responsive design",
+      "SEO optimization",
+      "Contact form",
+      "Google Analytics setup",
+      "SSL certificate",
+      "1 month post-launch support",
+    ],
+  },
+  {
+    name: "Professional",
+    price: "$2,500",
+    note: "starting from",
+    desc: "For growing businesses that need more power and features.",
+    highlight: true,
+    color: "from-[#7C3AED] to-[#06B6D4]",
+    features: [
+      "Up to 15 pages",
+      "CMS / admin panel",
+      "E-commerce ready",
+      "AI chatbot integration",
+      "Advanced SEO & schema",
+      "WhatsApp integration",
+      "Performance optimization",
+      "3 months post-launch support",
+    ],
+  },
+  {
+    name: "Enterprise",
+    price: "Custom",
+    note: "tailored to your needs",
+    desc: "For large organizations with complex, custom requirements.",
+    highlight: false,
+    color: "from-[#06B6D4] to-[#2563EB]",
+    features: [
+      "Unlimited pages",
+      "Custom web application",
+      "AI-powered features",
+      "API & third-party integrations",
+      "Multi-language support",
+      "Dedicated project manager",
+      "Priority 24/7 support",
+      "Ongoing retainer option",
+    ],
+  },
+];
+
+function Pricing() {
+  return (
+    <section id="pricing" className="relative py-24 sm:py-32">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6">
+        <SectionHeader
+          eyebrow="Pricing"
+          title="Transparent pricing, no surprises"
+          subtitle="Choose a plan that fits your project. Every plan includes our quality guarantee and post-launch support."
+        />
+
+        <div className="mt-16 grid gap-6 lg:grid-cols-3">
+          {PLANS.map((plan, i) => (
+            <motion.div
+              key={plan.name}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: i * 0.1 }}
+              className={`relative glass gradient-border rounded-3xl p-7 flex flex-col ${
+                plan.highlight
+                  ? "ring-2 ring-[#7C3AED]/50 shadow-[0_30px_80px_-20px_rgba(124,58,237,0.45)]"
+                  : ""
+              }`}
+            >
+              {plan.highlight && (
+                <div className="absolute -top-4 left-1/2 -translate-x-1/2">
+                  <span className="inline-flex items-center gap-1.5 rounded-full gradient-brand px-4 py-1.5 text-xs font-semibold shadow-[0_10px_30px_-10px_rgba(124,58,237,0.8)]">
+                    <Star className="h-3 w-3 fill-white" />
+                    Most Popular
+                  </span>
+                </div>
+              )}
+
+              <div
+                className={`inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br ${plan.color} mb-5 shadow-[0_8px_24px_-8px_rgba(124,58,237,0.6)]`}
+              >
+                <Sparkles className="h-5 w-5 text-white" />
+              </div>
+
+              <div className="font-display text-xl font-semibold">{plan.name}</div>
+              <div className="mt-2 flex items-baseline gap-2">
+                <span className="font-display text-4xl font-bold gradient-text">
+                  {plan.price}
+                </span>
+                <span className="text-sm text-white/40">{plan.note}</span>
+              </div>
+              <p className="mt-3 text-sm text-white/55 leading-relaxed">{plan.desc}</p>
+
+              <ul className="mt-6 space-y-2.5 flex-1">
+                {plan.features.map((f) => (
+                  <li key={f} className="flex items-center gap-2.5 text-sm text-white/70">
+                    <Check className="h-4 w-4 text-[#7C3AED] shrink-0" />
+                    {f}
+                  </li>
+                ))}
+              </ul>
+
+              <a
+                href="#contact"
+                className={`mt-8 inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition hover:scale-[1.02] ${
+                  plan.highlight
+                    ? "gradient-brand text-white shadow-[0_10px_30px_-10px_rgba(124,58,237,0.7)]"
+                    : "glass hover:bg-white/10 text-white"
+                }`}
+              >
+                {plan.price === "Custom" ? "Contact Us" : "Get Started"}
+                <ArrowRight className="h-4 w-4" />
+              </a>
+            </motion.div>
+          ))}
+        </div>
+
+        <p className="mt-8 text-center text-sm text-white/40">
+          All prices are starting rates. Final cost depends on your scope and requirements.{" "}
+          <a href="#contact" className="text-[#7C3AED] hover:text-white transition">
+            Get a free custom quote →
+          </a>
+        </p>
+      </div>
+    </section>
+  );
+}
+
+// ─── Process ──────────────────────────────────────────────────────────────────
 
 const PROCESS = [
-  { icon: Compass, title: "Discovery", desc: "Understand goals, users and business context." },
-  { icon: LayoutGrid, title: "Planning", desc: "Scope, sitemap, timeline and success metrics." },
-  { icon: PenTool, title: "UI/UX Design", desc: "Wireframes and premium visual design in Figma." },
-  { icon: Hammer, title: "Development", desc: "Fast, accessible, SEO-ready implementation." },
-  { icon: ShieldCheck, title: "Testing", desc: "QA on real devices, performance and a11y audits." },
-  { icon: Rocket, title: "Launch", desc: "Go-live with analytics and monitoring baked in." },
-  { icon: LifeBuoy, title: "Support", desc: "Ongoing improvements, SEO growth and iteration." },
+  { icon: Compass, title: "Discovery", desc: "We learn your goals, audience, and business context through a detailed project brief." },
+  { icon: LayoutGrid, title: "Planning", desc: "Scope, sitemap, timeline, and success metrics defined and agreed upon before work begins." },
+  { icon: PenTool, title: "UI/UX Design", desc: "Wireframes and premium visual design tailored to your brand and target audience." },
+  { icon: Hammer, title: "Development", desc: "Fast, accessible, SEO-ready implementation using modern, battle-tested technologies." },
+  { icon: ShieldCheck, title: "Testing", desc: "Thorough QA across real devices, performance audits, and accessibility reviews." },
+  { icon: Rocket, title: "Launch", desc: "Go-live with analytics, monitoring, and performance tracking fully configured." },
+  { icon: LifeBuoy, title: "Support", desc: "Ongoing maintenance, SEO growth, content updates, and priority support." },
 ];
 
 function Process() {
@@ -718,8 +1164,9 @@ function Process() {
     <section id="process" className="relative py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <SectionHeader
-          eyebrow="Process"
-          title="How we ship, from idea to launch"
+          eyebrow="Our Process"
+          title="From idea to launch, done right"
+          subtitle="A proven 7-step process that consistently delivers projects on time, on budget, and beyond expectations."
         />
         <div className="relative mt-16">
           <div className="absolute left-4 md:left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-[#2563EB]/60 via-[#7C3AED]/60 to-transparent md:-translate-x-1/2" />
@@ -731,15 +1178,17 @@ function Process() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.05 }}
-                className={`relative pl-14 md:pl-0 md:grid md:grid-cols-2 md:gap-10 md:items-center`}
+                className="relative pl-14 md:pl-0 md:grid md:grid-cols-2 md:gap-10 md:items-center"
               >
-                <div className={`${i % 2 === 0 ? "md:pr-12 md:text-right" : "md:col-start-2 md:pl-12"}`}>
+                <div
+                  className={`${
+                    i % 2 === 0 ? "md:pr-12 md:text-right" : "md:col-start-2 md:pl-12"
+                  }`}
+                >
                   <div className="glass gradient-border rounded-2xl p-6">
-                    <div className="flex items-center gap-3 md:gap-3 md:justify-start">
-                      <span className="text-xs uppercase tracking-widest text-white/40">
-                        Step 0{i + 1}
-                      </span>
-                    </div>
+                    <span className="text-xs uppercase tracking-widest text-white/40">
+                      Step 0{i + 1}
+                    </span>
                     <h3 className="mt-2 font-display text-xl font-semibold">{step.title}</h3>
                     <p className="mt-2 text-sm text-white/60">{step.desc}</p>
                   </div>
@@ -756,30 +1205,14 @@ function Process() {
   );
 }
 
-/* ---------------- Testimonials ---------------- */
+// ─── Testimonials ─────────────────────────────────────────────────────────────
 
 const TESTIMONIALS = [
-  {
-    name: "Sofia Alvarez",
-    role: "CEO, Northlight Studio",
-    quote:
-      "Nova rebuilt our marketing site and organic traffic doubled in three months. The design feels premium and the team loved the DX.",
-    rating: 5,
-  },
-  {
-    name: "Marcus Chen",
-    role: "Founder, Loop Analytics",
-    quote:
-      "The AI chatbot Nova shipped now handles 60% of our support tickets. Genuinely one of the best freelance hires we've made.",
-    rating: 5,
-  },
-  {
-    name: "Priya Nair",
-    role: "Head of Growth, Vela",
-    quote:
-      "Fast, strategic, and detail obsessed. Our new landing pages doubled conversion in the first quarter after launch.",
-    rating: 5,
-  },
+  { name: "Sofia Alvarez", role: "CEO, Nexus Corp", initials: "SA", color: "from-[#2563EB] to-[#7C3AED]", quote: "Lumen rebuilt our company website from scratch. The result was stunning — organic traffic doubled in 3 months and our sales team loves sending the link to prospects.", rating: 5 },
+  { name: "Marcus Chen", role: "Founder, TechVentures", initials: "MC", color: "from-[#7C3AED] to-[#06B6D4]", quote: "The AI chatbot they built now handles 60% of our support inquiries automatically. Best technology investment we made this year. Response time dropped from hours to seconds.", rating: 5 },
+  { name: "Dr. Priya Nair", role: "Director, MedCare Clinic", initials: "PN", color: "from-[#06B6D4] to-[#2563EB]", quote: "Our new healthcare website with online booking completely transformed patient intake. Appointment requests increased 40% in the first month after launch.", rating: 5 },
+  { name: "James Okafor", role: "Managing Partner, Premier Law Group", initials: "JO", color: "from-[#2563EB] to-[#06B6D4]", quote: "Professional, detail-oriented, and they truly understand what law firms need. Our new website projects the authority and trust our clients expect from day one.", rating: 5 },
+  { name: "Amara Diallo", role: "Executive Director, Hope Foundation", initials: "AD", color: "from-[#7C3AED] to-[#2563EB]", quote: "Our NGO website now tells our story beautifully and online donations increased 65% since launch. Lumen understood our mission and delivered beyond all expectations.", rating: 5 },
 ];
 
 function Testimonials() {
@@ -789,10 +1222,15 @@ function Testimonials() {
     return () => clearInterval(t);
   }, []);
   const t = TESTIMONIALS[i];
+
   return (
-    <section className="relative py-24 sm:py-32">
+    <section id="testimonials" className="relative py-24 sm:py-32">
       <div className="mx-auto max-w-4xl px-4 sm:px-6">
-        <SectionHeader eyebrow="Testimonials" title="Loved by founders and teams" />
+        <SectionHeader
+          eyebrow="Client Love"
+          title="Results that speak for themselves"
+          subtitle="Don't take our word for it — hear from the businesses we've helped grow."
+        />
         <div className="relative mt-14">
           <AnimatePresence mode="wait">
             <motion.div
@@ -803,20 +1241,33 @@ function Testimonials() {
               transition={{ duration: 0.5 }}
               className="glass gradient-border rounded-3xl p-8 sm:p-12 text-center"
             >
+              {/* Avatar */}
+              <div className="flex justify-center mb-6">
+                <div
+                  className={`grid h-16 w-16 place-items-center rounded-full bg-gradient-to-br ${t.color} text-white font-display text-xl font-semibold shadow-[0_10px_30px_-10px_rgba(124,58,237,0.6)]`}
+                >
+                  {t.initials}
+                </div>
+              </div>
+
+              {/* Stars */}
               <div className="flex justify-center gap-1">
                 {Array.from({ length: t.rating }).map((_, k) => (
                   <Star key={k} className="h-5 w-5 fill-[#7C3AED] text-[#7C3AED]" />
                 ))}
               </div>
+
               <p className="mt-6 font-display text-xl sm:text-2xl leading-relaxed text-white/90">
-                “{t.quote}”
+                "{t.quote}"
               </p>
-              <div className="mt-8">
+
+              <div className="mt-6">
                 <div className="font-semibold">{t.name}</div>
                 <div className="text-sm text-white/50">{t.role}</div>
               </div>
             </motion.div>
           </AnimatePresence>
+
           <div className="mt-6 flex justify-center gap-2">
             {TESTIMONIALS.map((_, k) => (
               <button
@@ -835,29 +1286,16 @@ function Testimonials() {
   );
 }
 
-/* ---------------- FAQ ---------------- */
+// ─── FAQ ──────────────────────────────────────────────────────────────────────
 
 const FAQS = [
-  {
-    q: "How long does a typical project take?",
-    a: "A marketing website ships in 3–5 weeks. E-commerce or custom platforms range from 6 to 12 weeks depending on scope.",
-  },
-  {
-    q: "Do you handle SEO from day one?",
-    a: "Yes. Every project ships with technical SEO, semantic markup, sitemap, and Core Web Vitals tuned for a 95+ Lighthouse score.",
-  },
-  {
-    q: "Can you integrate AI into my current website?",
-    a: "Absolutely. I add AI chat, on-site search, WhatsApp automations and internal AI copilots on top of your existing stack.",
-  },
-  {
-    q: "Do you offer ongoing maintenance?",
-    a: "Yes — retainer plans cover updates, hosting, security, performance, backups and continuous improvements.",
-  },
-  {
-    q: "What is your pricing model?",
-    a: "Fixed price per project, based on scope. You get a detailed proposal after our discovery call, no surprises.",
-  },
+  { q: "How long does it take to build a website?", a: "A typical business website takes 2–4 weeks. E-commerce stores range from 4–6 weeks, and custom web applications from 6–12 weeks. We always provide a clear timeline before starting." },
+  { q: "How much does a website cost?", a: "Business websites start from $800, e-commerce from $2,500, and custom apps from $5,000. We provide a free, detailed quote after reviewing your brief — no surprises, no hidden fees." },
+  { q: "Do you handle SEO from day one?", a: "Yes. Every project ships with technical SEO, semantic HTML, XML sitemap, Open Graph tags, schema markup, and Core Web Vitals optimized for 95+ Lighthouse scores." },
+  { q: "Can you redesign my existing website?", a: "Absolutely. We specialize in website redesigns. We analyze what's not working, propose targeted improvements, and rebuild it into a high-performing asset — without losing your existing SEO equity." },
+  { q: "Can you add AI features to my website?", a: "Yes. We integrate AI chatbots, smart on-site search, WhatsApp automations, and AI-powered lead capture forms into both new and existing websites." },
+  { q: "Do you offer ongoing maintenance?", a: "Yes. Our monthly plans cover security monitoring, updates, hosting, daily backups, performance optimization, and priority support — so your site stays fast, secure, and current." },
+  { q: "What industries do you work with?", a: "We build for every industry — corporate, real estate, healthcare, education, restaurants, hotels, churches, NGOs, law firms, construction, finance, beauty, e-commerce, technology, and more." },
 ];
 
 function FAQ() {
@@ -865,7 +1303,11 @@ function FAQ() {
   return (
     <section id="faq" className="relative py-24 sm:py-32">
       <div className="mx-auto max-w-3xl px-4 sm:px-6">
-        <SectionHeader eyebrow="FAQ" title="Frequently asked questions" />
+        <SectionHeader
+          eyebrow="FAQ"
+          title="Common questions answered"
+          subtitle="Everything you need to know before starting your project."
+        />
         <div className="mt-12 space-y-3">
           {FAQS.map((f, i) => {
             const isOpen = open === i;
@@ -890,9 +1332,7 @@ function FAQ() {
                       exit={{ height: 0, opacity: 0 }}
                       transition={{ duration: 0.3 }}
                     >
-                      <p className="px-5 pb-5 text-white/60 text-sm leading-relaxed">
-                        {f.a}
-                      </p>
+                      <p className="px-5 pb-5 text-white/60 text-sm leading-relaxed">{f.a}</p>
                     </motion.div>
                   )}
                 </AnimatePresence>
@@ -900,34 +1340,27 @@ function FAQ() {
             );
           })}
         </div>
+        <div className="mt-10 text-center">
+          <p className="text-white/50 text-sm mb-4">Have a question we didn't answer?</p>
+          <a
+            href="#contact"
+            className="inline-flex items-center gap-2 rounded-full gradient-brand px-6 py-3 text-sm font-semibold"
+          >
+            Ask Us Directly <MessageCircle className="h-4 w-4" />
+          </a>
+        </div>
       </div>
     </section>
   );
 }
 
-/* ---------------- Blog Preview ---------------- */
+// ─── Blog ─────────────────────────────────────────────────────────────────────
 
 const POSTS = [
-  {
-    tag: "SEO",
-    title: "Core Web Vitals in 2026: the metrics that still matter",
-    date: "Mar 12, 2026",
-  },
-  {
-    tag: "Web Development",
-    title: "The modern React stack I ship every client site on",
-    date: "Feb 24, 2026",
-  },
-  {
-    tag: "Artificial Intelligence",
-    title: "Turning your website into an AI-first support channel",
-    date: "Feb 06, 2026",
-  },
-  {
-    tag: "Digital Marketing",
-    title: "Landing pages that actually convert: 8 patterns that work",
-    date: "Jan 18, 2026",
-  },
+  { tag: "Web Design", gradient: "from-[#2563EB] to-[#7C3AED]", title: "10 design patterns that separate premium websites from average ones", date: "May 20, 2026" },
+  { tag: "SEO", gradient: "from-[#7C3AED] to-[#06B6D4]", title: "Core Web Vitals in 2026: the metrics that still drive search rankings", date: "Apr 12, 2026" },
+  { tag: "AI", gradient: "from-[#06B6D4] to-[#2563EB]", title: "How AI chatbots are transforming customer support on business websites", date: "Mar 28, 2026" },
+  { tag: "E-commerce", gradient: "from-[#2563EB] to-[#06B6D4]", title: "Conversion rate optimization: 8 proven patterns that increase online sales", date: "Mar 05, 2026" },
 ];
 
 function Blog() {
@@ -935,9 +1368,9 @@ function Blog() {
     <section id="blog" className="relative py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <SectionHeader
-          eyebrow="Journal"
-          title="Insights on SEO, web and AI"
-          subtitle="Notes, playbooks and case studies from client work."
+          eyebrow="Insights"
+          title="Web design tips & industry insights"
+          subtitle="Expert articles on web design, SEO, AI, and digital growth for businesses."
         />
         <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
           {POSTS.map((post, i) => (
@@ -949,17 +1382,25 @@ function Blog() {
               viewport={{ once: true }}
               transition={{ delay: i * 0.06 }}
               whileHover={{ y: -6 }}
-              className="group glass gradient-border rounded-3xl p-6 flex flex-col"
+              className="group glass gradient-border rounded-3xl overflow-hidden flex flex-col"
             >
-              <span className="inline-flex w-fit rounded-full bg-white/5 px-3 py-1 text-[11px] uppercase tracking-widest text-white/60">
-                {post.tag}
-              </span>
-              <h3 className="mt-6 font-display text-lg font-semibold leading-snug group-hover:gradient-text transition">
-                {post.title}
-              </h3>
-              <div className="mt-auto pt-6 flex items-center justify-between text-xs text-white/40">
-                <span>{post.date}</span>
-                <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              {/* Gradient header image */}
+              <div className={`h-32 bg-gradient-to-br ${post.gradient} relative overflow-hidden`}>
+                <div className="absolute inset-0 bg-grid opacity-30" />
+                <div className="absolute bottom-3 left-4">
+                  <span className="rounded-full bg-white/15 backdrop-blur px-3 py-1 text-[11px] uppercase tracking-widest text-white">
+                    {post.tag}
+                  </span>
+                </div>
+              </div>
+              <div className="p-5 flex flex-col flex-1">
+                <h3 className="font-display text-base font-semibold leading-snug group-hover:gradient-text transition flex-1">
+                  {post.title}
+                </h3>
+                <div className="mt-4 flex items-center justify-between text-xs text-white/40">
+                  <span>{post.date}</span>
+                  <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                </div>
               </div>
             </motion.a>
           ))}
@@ -969,22 +1410,37 @@ function Blog() {
   );
 }
 
-/* ---------------- Contact ---------------- */
+// ─── Contact ──────────────────────────────────────────────────────────────────
+
+const INDUSTRY_LIST = [
+  "Corporate / Business", "Real Estate", "Healthcare / Medical",
+  "Education / School", "Restaurant / Food", "Hotel / Hospitality",
+  "Church / Religious", "NGO / Non-profit", "E-commerce / Retail",
+  "Technology / SaaS", "Finance / Banking", "Beauty / Wellness",
+  "Construction", "Law Firm", "Travel / Tourism", "Other",
+];
+const BUDGET_OPTIONS = ["< $500", "$500 – $1,500", "$1,500 – $5,000", "$5,000 – $15,000", "$15,000+"];
+const TIMELINE_OPTIONS = ["ASAP", "Within 1 month", "1–3 months", "3–6 months", "Flexible"];
 
 function Contact() {
   const [sent, setSent] = useState(false);
+
   return (
     <section id="contact" className="relative py-24 sm:py-32">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <SectionHeader
-          eyebrow="Contact"
+          eyebrow="Get In Touch"
           title="Let's build something remarkable"
-          subtitle="Tell me about your project. I'll get back within 24 hours."
+          subtitle="Tell us about your project. We respond within 24 hours with a detailed plan and free quote."
         />
+
         <div className="mt-14 grid gap-8 lg:grid-cols-5">
+          {/* Left column */}
           <div className="lg:col-span-2 space-y-4">
             <a
               href="https://wa.me/10000000000"
+              target="_blank"
+              rel="noopener noreferrer"
               className="group flex items-center gap-4 rounded-3xl bg-gradient-to-br from-emerald-500 to-emerald-600 p-5 shadow-[0_20px_60px_-20px_rgba(16,185,129,0.7)] hover:scale-[1.01] transition"
             >
               <span className="grid h-12 w-12 place-items-center rounded-2xl bg-white/15">
@@ -992,14 +1448,17 @@ function Contact() {
               </span>
               <div>
                 <div className="font-semibold">Chat on WhatsApp</div>
-                <div className="text-sm text-white/80">Fastest way to reach me</div>
+                <div className="text-sm text-white/80">
+                  Fastest way to reach us — we reply instantly
+                </div>
               </div>
-              <ArrowUpRight className="ml-auto h-5 w-5" />
+              <ArrowUpRight className="ml-auto h-5 w-5 shrink-0" />
             </a>
+
             {[
-              { icon: Mail, label: "hello@novaryder.dev", href: "mailto:hello@novaryder.dev" },
-              { icon: Github, label: "github.com/novaryder", href: "#" },
-              { icon: Linkedin, label: "linkedin.com/in/novaryder", href: "#" },
+              { icon: Mail, label: "hello@lumenstudio.dev", href: "mailto:hello@lumenstudio.dev" },
+              { icon: Phone, label: "+1 (555) 000-0000", href: "tel:+15550000000" },
+              { icon: MapPin, label: "Available Worldwide · Remote", href: "#" },
             ].map((c) => (
               <a
                 key={c.label}
@@ -1012,73 +1471,122 @@ function Contact() {
                 <span className="text-sm text-white/80">{c.label}</span>
               </a>
             ))}
+
+            <div className="glass rounded-2xl p-5">
+              <div className="text-xs uppercase tracking-widest text-white/40 mb-3">
+                What happens next?
+              </div>
+              {[
+                "We review your project brief",
+                "Free strategy call within 24h",
+                "Detailed proposal & timeline",
+                "Project kickoff on your approval",
+              ].map((step, i) => (
+                <div key={step} className="flex items-center gap-3 py-2">
+                  <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full gradient-brand text-xs font-bold">
+                    {i + 1}
+                  </span>
+                  <span className="text-sm text-white/70">{step}</span>
+                </div>
+              ))}
+            </div>
           </div>
 
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              setSent(true);
-            }}
-            className="lg:col-span-3 glass gradient-border rounded-3xl p-6 sm:p-8 space-y-4"
-          >
-            <div className="grid gap-4 sm:grid-cols-2">
-              <Field label="Name" type="text" name="name" placeholder="Your name" required />
-              <Field label="Email" type="email" name="email" placeholder="you@company.com" required />
-              <Field label="Phone" type="tel" name="phone" placeholder="+1 (555) 000-0000" />
-              <div>
-                <label className="text-xs uppercase tracking-widest text-white/50">
-                  Project Budget
-                </label>
-                <select
-                  name="budget"
-                  className="mt-2 w-full rounded-xl bg-white/5 border border-white/10 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#7C3AED]"
+          {/* Form / Success */}
+          <div className="lg:col-span-3 glass gradient-border rounded-3xl overflow-hidden">
+            <AnimatePresence mode="wait">
+              {sent ? (
+                <motion.div
+                  key="success"
+                  initial={{ opacity: 0, scale: 0.95 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.95 }}
+                  transition={{ duration: 0.4 }}
+                  className="flex flex-col items-center justify-center py-20 px-8 text-center h-full"
                 >
-                  <option className="bg-[#0B0F19]">$1k – $5k</option>
-                  <option className="bg-[#0B0F19]">$5k – $15k</option>
-                  <option className="bg-[#0B0F19]">$15k – $40k</option>
-                  <option className="bg-[#0B0F19]">$40k+</option>
-                </select>
-              </div>
-            </div>
-            <div>
-              <label className="text-xs uppercase tracking-widest text-white/50">
-                Project Description
-              </label>
-              <input
-                name="project"
-                placeholder="What are you building?"
-                className="mt-2 w-full rounded-xl bg-white/5 border border-white/10 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#7C3AED]"
-              />
-            </div>
-            <div>
-              <label className="text-xs uppercase tracking-widest text-white/50">Message</label>
-              <textarea
-                name="message"
-                rows={5}
-                placeholder="Tell me more…"
-                className="mt-2 w-full rounded-xl bg-white/5 border border-white/10 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#7C3AED]"
-              />
-            </div>
-            <button
-              type="submit"
-              className="inline-flex w-full items-center justify-center gap-2 rounded-full gradient-brand px-6 py-3.5 text-sm font-semibold shadow-[0_20px_60px_-20px_rgba(124,58,237,0.7)] hover:scale-[1.01] transition"
-            >
-              {sent ? "Thanks — I'll reply within 24h" : "Send message"}
-              <ArrowRight className="h-4 w-4" />
-            </button>
-          </form>
+                  <motion.div
+                    initial={{ scale: 0 }}
+                    animate={{ scale: 1 }}
+                    transition={{ type: "spring", stiffness: 200, damping: 15, delay: 0.1 }}
+                    className="grid h-20 w-20 place-items-center rounded-full gradient-brand shadow-[0_20px_60px_-10px_rgba(124,58,237,0.7)] mb-6"
+                  >
+                    <Check className="h-10 w-10 text-white" strokeWidth={2.5} />
+                  </motion.div>
+                  <h3 className="font-display text-2xl font-semibold">Brief Received!</h3>
+                  <p className="mt-3 text-white/60 max-w-sm">
+                    Thank you! We've received your project brief and will respond
+                    with a detailed plan and free quote within 24 hours.
+                  </p>
+                  <a
+                    href="https://wa.me/10000000000"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-8 inline-flex items-center gap-2 rounded-full bg-emerald-500 px-6 py-3 text-sm font-semibold hover:bg-emerald-400 transition"
+                  >
+                    <MessageCircle className="h-4 w-4" />
+                    Or chat on WhatsApp for instant reply
+                  </a>
+                  <button
+                    onClick={() => setSent(false)}
+                    className="mt-4 text-xs text-white/30 hover:text-white/60 transition"
+                  >
+                    Submit another enquiry
+                  </button>
+                </motion.div>
+              ) : (
+                <motion.form
+                  key="form"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  onSubmit={(e) => { e.preventDefault(); setSent(true); }}
+                  className="p-6 sm:p-8 space-y-4"
+                >
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    <ContactField label="Your Name" type="text" name="name" placeholder="John Smith" required />
+                    <ContactField label="Company / Business" type="text" name="company" placeholder="Acme Inc." />
+                    <ContactField label="Email Address" type="email" name="email" placeholder="you@company.com" required />
+                    <ContactField label="Phone Number" type="tel" name="phone" placeholder="+1 (555) 000-0000" />
+                  </div>
+
+                  <div className="grid gap-4 sm:grid-cols-3">
+                    <SelectField label="Industry" name="industry" options={INDUSTRY_LIST} />
+                    <SelectField label="Budget" name="budget" options={BUDGET_OPTIONS} />
+                    <SelectField label="Timeline" name="timeline" options={TIMELINE_OPTIONS} />
+                  </div>
+
+                  <div>
+                    <label className="text-xs uppercase tracking-widest text-white/50">
+                      Project Description
+                    </label>
+                    <textarea
+                      name="message"
+                      rows={5}
+                      placeholder="Tell us about your project, goals, and any specific features you need…"
+                      className="mt-2 w-full rounded-xl bg-white/5 border border-white/10 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#7C3AED] resize-none"
+                    />
+                  </div>
+
+                  <button
+                    type="submit"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-full gradient-brand px-6 py-3.5 text-sm font-semibold shadow-[0_20px_60px_-20px_rgba(124,58,237,0.7)] hover:scale-[1.01] transition"
+                  >
+                    Send Project Brief <ArrowRight className="h-4 w-4" />
+                  </button>
+                </motion.form>
+              )}
+            </AnimatePresence>
+          </div>
         </div>
       </div>
     </section>
   );
 }
 
-function Field({
+function ContactField({
   label,
   ...rest
-}: {
-  label: string;
-} & React.InputHTMLAttributes<HTMLInputElement>) {
+}: { label: string } & React.InputHTMLAttributes<HTMLInputElement>) {
   return (
     <div>
       <label className="text-xs uppercase tracking-widest text-white/50">{label}</label>
@@ -1090,7 +1598,25 @@ function Field({
   );
 }
 
-/* ---------------- Footer ---------------- */
+function SelectField({ label, name, options }: { label: string; name: string; options: string[] }) {
+  return (
+    <div>
+      <label className="text-xs uppercase tracking-widest text-white/50">{label}</label>
+      <select
+        name={name}
+        className="mt-2 w-full rounded-xl bg-white/5 border border-white/10 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#7C3AED] text-white/80"
+      >
+        {options.map((o) => (
+          <option key={o} value={o} className="bg-[#0B0F19]">
+            {o}
+          </option>
+        ))}
+      </select>
+    </div>
+  );
+}
+
+// ─── Footer ───────────────────────────────────────────────────────────────────
 
 function Footer() {
   return (
@@ -1098,54 +1624,70 @@ function Footer() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="grid gap-10 md:grid-cols-4">
           <div>
-            <a href="#top" className="flex items-center gap-2">
-              <span className="grid h-9 w-9 place-items-center rounded-xl gradient-brand font-bold">
-                N
+            <a href="#top" className="flex items-center gap-2.5">
+              <span className="grid h-9 w-9 place-items-center rounded-xl gradient-brand font-bold text-lg">
+                L
               </span>
               <span className="font-display text-lg font-semibold">
-                Nova<span className="text-white/40">.dev</span>
+                Lumen<span className="text-white/40"> Studio</span>
               </span>
             </a>
-            <p className="mt-4 text-sm text-white/50 max-w-xs">
-              Modern websites, SEO, and AI solutions for growing businesses.
+            <p className="mt-4 text-sm text-white/50 max-w-xs leading-relaxed">
+              Premium web design agency building modern websites for businesses worldwide.
             </p>
-          </div>
-          <FooterCol
-            title="Quick Links"
-            links={[
-              ["About", "#about"],
-              ["Services", "#services"],
-              ["Portfolio", "#work"],
-              ["Contact", "#contact"],
-            ]}
-          />
-          <FooterCol
-            title="Services"
-            links={[
-              ["Website Development", "#services"],
-              ["SEO Optimization", "#services"],
-              ["AI Solutions", "#services"],
-              ["Maintenance", "#services"],
-            ]}
-          />
-          <div>
-            <div className="text-xs uppercase tracking-widest text-white/50">Follow</div>
-            <div className="mt-4 flex gap-3">
-              {[Github, Linkedin, Mail, MessageCircle].map((I, i) => (
+            <div className="mt-5 flex gap-3">
+              {[MessageCircle, Mail].map((I, i) => (
                 <a
                   key={i}
                   href="#"
-                  className="grid h-10 w-10 place-items-center rounded-xl glass hover:bg-white/10 transition"
+                  className="grid h-9 w-9 place-items-center rounded-xl glass hover:bg-white/10 transition"
                 >
                   <I className="h-4 w-4" />
                 </a>
               ))}
             </div>
           </div>
+
+          <FooterCol
+            title="Services"
+            links={[
+              ["Business Websites", "#services"],
+              ["Corporate Websites", "#services"],
+              ["E-commerce Stores", "#services"],
+              ["AI-Powered Websites", "#services"],
+              ["SEO Optimization", "#services"],
+              ["Website Redesign", "#services"],
+            ]}
+          />
+
+          <FooterCol
+            title="Industries"
+            links={[
+              ["Corporate & Finance", "#portfolio"],
+              ["Real Estate", "#portfolio"],
+              ["Healthcare", "#portfolio"],
+              ["Education", "#portfolio"],
+              ["Restaurants & Hotels", "#portfolio"],
+              ["NGOs & Churches", "#portfolio"],
+            ]}
+          />
+
+          <FooterCol
+            title="Company"
+            links={[
+              ["About Us", "#about"],
+              ["Portfolio", "#portfolio"],
+              ["Pricing", "#pricing"],
+              ["Our Process", "#process"],
+              ["FAQ", "#faq"],
+              ["Contact Us", "#contact"],
+            ]}
+          />
         </div>
+
         <div className="mt-12 flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-white/5 pt-6 text-xs text-white/40">
-          <span>© {new Date().getFullYear()} Nova Ryder. All rights reserved.</span>
-          <span>Crafted with care · Built for speed</span>
+          <span>© {new Date().getFullYear()} Lumen Studio. All rights reserved.</span>
+          <span>Crafted with care · Built for performance · Designed to convert</span>
         </div>
       </div>
     </footer>
@@ -1159,7 +1701,7 @@ function FooterCol({ title, links }: { title: string; links: [string, string][] 
       <ul className="mt-4 space-y-2 text-sm">
         {links.map(([l, h]) => (
           <li key={l}>
-            <a href={h} className="text-white/70 hover:text-white transition">
+            <a href={h} className="text-white/60 hover:text-white transition">
               {l}
             </a>
           </li>
@@ -1169,7 +1711,50 @@ function FooterCol({ title, links }: { title: string; links: [string, string][] 
   );
 }
 
-/* ---------------- Scroll UI ---------------- */
+// ─── Sticky Buttons ───────────────────────────────────────────────────────────
+
+function StickyButtons() {
+  const [show, setShow] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setShow(window.scrollY > 400);
+    window.addEventListener("scroll", onScroll);
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  return (
+    <AnimatePresence>
+      {show && (
+        <>
+          <motion.a
+            href="https://wa.me/10000000000"
+            target="_blank"
+            rel="noopener noreferrer"
+            initial={{ opacity: 0, scale: 0.5 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.5 }}
+            whileHover={{ scale: 1.1 }}
+            className="fixed bottom-6 right-6 z-50 grid h-14 w-14 place-items-center rounded-full bg-emerald-500 shadow-[0_20px_50px_-15px_rgba(16,185,129,0.9)] text-white"
+            aria-label="Chat on WhatsApp"
+          >
+            <MessageCircle className="h-6 w-6" />
+          </motion.a>
+
+          <motion.a
+            href="#contact"
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: -20 }}
+            className="fixed bottom-6 left-6 z-50 inline-flex items-center gap-2 rounded-full gradient-brand px-5 py-3 text-sm font-semibold text-white shadow-[0_20px_50px_-15px_rgba(124,58,237,0.8)] hover:scale-[1.02] transition-transform"
+          >
+            Get Free Quote <ArrowRight className="h-4 w-4" />
+          </motion.a>
+        </>
+      )}
+    </AnimatePresence>
+  );
+}
+
+// ─── Scroll UI ────────────────────────────────────────────────────────────────
 
 function ScrollProgress() {
   const { scrollYProgress } = useScroll();
@@ -1197,29 +1782,32 @@ function BackToTop() {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 20 }}
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          className="fixed bottom-6 right-6 z-50 grid h-12 w-12 place-items-center rounded-full gradient-brand shadow-[0_20px_50px_-15px_rgba(124,58,237,0.8)]"
+          className="fixed bottom-24 right-6 z-50 grid h-10 w-10 place-items-center rounded-full gradient-brand shadow-[0_20px_50px_-15px_rgba(124,58,237,0.8)]"
           aria-label="Back to top"
         >
-          <ArrowUp className="h-5 w-5" />
+          <ArrowUp className="h-4 w-4" />
         </motion.button>
       )}
     </AnimatePresence>
   );
 }
 
-/* ---------------- Root ---------------- */
+// ─── Root ─────────────────────────────────────────────────────────────────────
 
-function Portfolio() {
+function AgencyWebsite() {
   return (
     <div className="relative min-h-dvh bg-[#0B0F19] text-white">
       <ScrollProgress />
       <Nav />
       <main>
         <Hero />
+        <ClientLogos />
         <About />
         <Services />
-        <Portfolio2 />
-        <Skills />
+        <Portfolio />
+        <CTABanner />
+        <WhyChooseUs />
+        <Pricing />
         <Process />
         <Testimonials />
         <FAQ />
@@ -1227,6 +1815,7 @@ function Portfolio() {
         <Contact />
       </main>
       <Footer />
+      <StickyButtons />
       <BackToTop />
     </div>
   );

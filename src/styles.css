@@ -63,7 +63,12 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5rem; /* offset for sticky header */
 }
+
+/* Hide scrollbar on filter tabs */
+.scrollbar-hide::-webkit-scrollbar { display: none; }
+.scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
 
 body {
   background-color: #0B0F19;
@@ -147,4 +152,24 @@ body {
 ::-webkit-scrollbar-thumb {
   background: linear-gradient(180deg, #2563EB, #7C3AED);
   border-radius: 10px;
+}
+
+/* Marquee */
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.animate-marquee {
+  animation: marquee 35s linear infinite;
+  display: flex;
+  width: max-content;
+}
+.animate-marquee:hover { animation-play-state: paused; }
+
+/* Gradient text hover transition */
+.hover-gradient-text:hover {
+  background: var(--gradient-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }

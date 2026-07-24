@@ -77,20 +77,21 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Nova Ryder — Web Developer, SEO Specialist & AI Solutions" },
+      { title: "Lumen Studio — Premium Web Design Agency | Websites That Grow Businesses" },
       {
         name: "description",
         content:
-          "Freelance web developer, SEO specialist and AI solutions engineer building fast, conversion-focused websites and AI-powered experiences for modern businesses.",
+          "Lumen Studio is a premium web design agency building modern, high-performance websites for businesses across every industry — corporate, real estate, healthcare, e-commerce, AI-powered, and more.",
       },
-      { name: "author", content: "Nova Ryder" },
-      { property: "og:title", content: "Nova Ryder — Web Developer, SEO & AI Solutions" },
+      { name: "author", content: "Lumen Studio" },
+      { property: "og:title", content: "Lumen Studio — We Build Websites That Grow Businesses" },
       {
         property: "og:description",
-        content: "Modern websites, SEO, and AI automation that turn visitors into customers.",
+        content: "Premium websites, AI-powered solutions, and digital experiences that convert visitors into customers.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "robots", content: "index, follow" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },

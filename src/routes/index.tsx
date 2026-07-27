@@ -55,6 +55,7 @@ import p4 from "@/assets/project-4.jpg";
 import p5 from "@/assets/project-5.jpg";
 import p6 from "@/assets/project-6.jpg";
 import joatkenya from "@/assets/joatkenya.png";
+import estateedit from "@/assets/estateedit.png";
 
 // ─── Route ────────────────────────────────────────────────────────────────────
 
@@ -770,6 +771,7 @@ const PROJECTS: {
 }[] = [
   { title: "Nexus Group", industry: "Corporate", desc: "Full corporate website with investor portal, careers section, and multilingual support.", img: p1, tech: ["Next.js", "TypeScript", "Tailwind"], features: ["Multilingual", "CMS Integration", "Job Board"] },
   { title: "Horizon Properties", industry: "Real Estate", desc: "Property listing platform with virtual tours, map search, and automated lead capture.", img: p2, tech: ["React", "Google Maps", "Strapi CMS"], features: ["Property Search", "Virtual Tours", "Lead Automation"] },
+  { title: "The Estate Edit", industry: "Real Estate", desc: "Luxury estate sales and transition firm website for Kenya & East Africa, covering valuation, marketing, sale, and logistics.", img: estateedit, tech: ["React", "Tailwind", "TypeScript"], features: ["Luxury Listings", "Asset Review", "Commercial Liquidations"], liveUrl: "https://estateedit.org/" },
   { title: "Bright Academy", industry: "Education", desc: "School portal with e-learning modules, parent dashboard, and event calendar.", img: p3, tech: ["Next.js", "LMS", "Tailwind"], features: ["E-Learning", "Parent Portal", "Event Calendar"] },
   { title: "MedCare Clinic", industry: "Healthcare", desc: "Healthcare website with online booking, doctor profiles, and patient portal.", img: p4, tech: ["React", "Booking API", "Node.js"], features: ["Appointment Booking", "Doctor Profiles", "Patient Portal"] },
   { title: "La Bella Cucina", industry: "Restaurant", desc: "Restaurant website with online menu, table reservations, and food ordering.", img: p5, tech: ["React", "Stripe", "Tailwind"], features: ["Online Menu", "Reservations", "Food Ordering"] },

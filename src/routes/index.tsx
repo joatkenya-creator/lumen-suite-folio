@@ -780,7 +780,7 @@ const PROJECTS: {
   { title: "TechVentures", industry: "Technology", desc: "SaaS platform website with interactive demos, pricing table, and AI onboarding.", img: p4, tech: ["React", "Framer Motion", "OpenAI"], features: ["Interactive Demo", "Pricing Table", "AI Onboarding"] },
   { title: "Capital Finance", industry: "Finance", desc: "Financial advisory website with client portal, calculators, and compliance pages.", img: p5, tech: ["Next.js", "TypeScript", "Tailwind"], features: ["Client Portal", "Calculators", "Compliance Ready"] },
   { title: "Glow Beauty Studio", industry: "Beauty", desc: "Beauty salon website with online booking, service menu, and before/after gallery.", img: p6, tech: ["React", "Booking System", "Tailwind"], features: ["Online Booking", "Service Menu", "Before/After Gallery"] },
-  { title: "Joat Kenya", industry: "Agency", desc: "Full agency website built for Joat Kenya showcasing services, portfolio, and client engagement.", img: joatkenya, tech: ["React", "Tailwind", "TypeScript"], features: ["Agency Showcase", "Services Section", "Contact & CTA"], liveUrl: "https://joatkenya-creator.github.io/joat-kenya-elevation" },
+  { title: "Joat Kenya", industry: "Agency", desc: "Full agency website built for Joat Kenya showcasing services, portfolio, and client engagement.", img: joatkenya, tech: ["React", "Tailwind", "TypeScript"], features: ["Agency Showcase", "Services Section", "Contact & CTA"], liveUrl: "https://joatkenya.com/" },
 ];
 
 const INDUSTRIES: Industry[] = [

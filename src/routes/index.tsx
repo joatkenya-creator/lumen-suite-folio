@@ -953,7 +953,7 @@ function CTABanner() {
               Get Free Quote <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
             </a>
             <a
-              href="https://wa.me/254142378150?text=Hi%2C%20I%27m%20interested%20in%20your%20web%20design%20services"
+              href="https://wa.me/254748176338?text=Hi%2C%20I%27m%20interested%20in%20your%20web%20design%20services"
               target="_blank"
               rel="noopener noreferrer"
               className="group inline-flex items-center gap-2 rounded-full bg-emerald-500/20 border border-emerald-500/30 px-8 py-3.5 text-sm font-semibold text-emerald-400 hover:bg-emerald-500/30 transition"
@@ -1449,7 +1449,7 @@ function Contact() {
           {/* Left column */}
           <div className="lg:col-span-2 space-y-4">
             <a
-              href="https://wa.me/254142378150?text=Hi%2C%20I%27m%20interested%20in%20your%20web%20design%20services"
+              href="https://wa.me/254748176338?text=Hi%2C%20I%27m%20interested%20in%20your%20web%20design%20services"
               target="_blank"
               rel="noopener noreferrer"
               className="group flex items-center gap-4 rounded-3xl bg-gradient-to-br from-emerald-500 to-emerald-600 p-5 shadow-[0_20px_60px_-20px_rgba(16,185,129,0.7)] hover:scale-[1.01] transition"
@@ -1529,7 +1529,7 @@ function Contact() {
                     with a detailed plan and free quote within 24 hours.
                   </p>
                   <a
-                    href="https://wa.me/254142378150?text=Hi%2C%20I%27m%20interested%20in%20your%20web%20design%20services"
+                    href="https://wa.me/254748176338?text=Hi%2C%20I%27m%20interested%20in%20your%20web%20design%20services"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="mt-8 inline-flex items-center gap-2 rounded-full bg-emerald-500 px-6 py-3 text-sm font-semibold hover:bg-emerald-400 transition"
@@ -1722,6 +1722,91 @@ function FooterCol({ title, links }: { title: string; links: [string, string][] 
   );
 }
 
+// ─── WhatsApp Chat Widget ──────────────────────────────────────────────────────
+
+function WhatsAppWidget() {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3">
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            initial={{ opacity: 0, y: 16, scale: 0.95 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 16, scale: 0.95 }}
+            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+            className="w-72 rounded-2xl overflow-hidden shadow-2xl"
+          >
+            {/* Header */}
+            <div className="bg-emerald-500 px-4 py-3 flex items-center gap-3">
+              <div className="relative">
+                <div className="h-10 w-10 rounded-full bg-white/20 grid place-items-center text-white font-bold text-lg">
+                  J
+                </div>
+                <span className="absolute bottom-0 right-0 h-3 w-3 rounded-full bg-green-300 border-2 border-emerald-500" />
+              </div>
+              <div className="flex-1">
+                <p className="text-white font-semibold text-sm">Joat Kenya</p>
+                <p className="text-emerald-100 text-xs">Typically replies in minutes</p>
+              </div>
+              <button
+                onClick={() => setOpen(false)}
+                className="text-white/70 hover:text-white transition-colors"
+                aria-label="Close chat"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            {/* Body */}
+            <div className="bg-[#ECE5DD] px-4 py-5">
+              <div className="bg-white rounded-2xl rounded-tl-none px-4 py-3 shadow-sm max-w-[85%]">
+                <p className="text-gray-800 text-sm leading-relaxed">
+                  Hi there! 👋 How can we help you today? We'd love to build something amazing for your business.
+                </p>
+                <p className="text-gray-400 text-[10px] mt-1 text-right">Just now</p>
+              </div>
+            </div>
+
+            {/* CTA */}
+            <a
+              href="https://wa.me/254748176338?text=Hi%2C%20I%27m%20interested%20in%20your%20web%20design%20services"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-600 transition-colors text-white font-semibold text-sm py-3"
+            >
+              <MessageCircle className="h-4 w-4" />
+              Start Chat on WhatsApp
+            </a>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Toggle Button */}
+      <motion.button
+        onClick={() => setOpen((o) => !o)}
+        whileHover={{ scale: 1.1 }}
+        whileTap={{ scale: 0.95 }}
+        className="h-14 w-14 rounded-full bg-emerald-500 shadow-[0_20px_50px_-15px_rgba(16,185,129,0.9)] text-white grid place-items-center"
+        aria-label="Chat on WhatsApp"
+      >
+        <AnimatePresence mode="wait">
+          {open ? (
+            <motion.span key="close" initial={{ rotate: -90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: 90, opacity: 0 }} transition={{ duration: 0.15 }}>
+              <X className="h-6 w-6" />
+            </motion.span>
+          ) : (
+            <motion.span key="open" initial={{ rotate: 90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: -90, opacity: 0 }} transition={{ duration: 0.15 }}>
+              <MessageCircle className="h-6 w-6" />
+            </motion.span>
+          )}
+        </AnimatePresence>
+      </motion.button>
+    </div>
+  );
+}
+
 // ─── Sticky Buttons ───────────────────────────────────────────────────────────
 
 function StickyButtons() {
@@ -1735,31 +1820,15 @@ function StickyButtons() {
   return (
     <AnimatePresence>
       {show && (
-        <>
-          <motion.a
-            href="https://wa.me/254142378150?text=Hi%2C%20I%27m%20interested%20in%20your%20web%20design%20services"
-            target="_blank"
-            rel="noopener noreferrer"
-            initial={{ opacity: 0, scale: 0.5 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.5 }}
-            whileHover={{ scale: 1.1 }}
-            className="fixed bottom-6 right-6 z-50 grid h-14 w-14 place-items-center rounded-full bg-emerald-500 shadow-[0_20px_50px_-15px_rgba(16,185,129,0.9)] text-white"
-            aria-label="Chat on WhatsApp"
-          >
-            <MessageCircle className="h-6 w-6" />
-          </motion.a>
-
-          <motion.a
-            href="#contact"
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: -20 }}
-            className="fixed bottom-6 left-6 z-50 inline-flex items-center gap-2 rounded-full gradient-brand px-5 py-3 text-sm font-semibold text-white shadow-[0_20px_50px_-15px_rgba(124,58,237,0.8)] hover:scale-[1.02] transition-transform"
-          >
-            Get Free Quote <ArrowRight className="h-4 w-4" />
-          </motion.a>
-        </>
+        <motion.a
+          href="#contact"
+          initial={{ opacity: 0, x: -20 }}
+          animate={{ opacity: 1, x: 0 }}
+          exit={{ opacity: 0, x: -20 }}
+          className="fixed bottom-6 left-6 z-50 inline-flex items-center gap-2 rounded-full gradient-brand px-5 py-3 text-sm font-semibold text-white shadow-[0_20px_50px_-15px_rgba(124,58,237,0.8)] hover:scale-[1.02] transition-transform"
+        >
+          Get Free Quote <ArrowRight className="h-4 w-4" />
+        </motion.a>
       )}
     </AnimatePresence>
   );
@@ -1827,6 +1896,7 @@ function AgencyWebsite() {
       </main>
       <Footer />
       <StickyButtons />
+      <WhatsAppWidget />
       <BackToTop />
     </div>
   );

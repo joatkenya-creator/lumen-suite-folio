@@ -953,7 +953,7 @@ function CTABanner() {
               Get Free Quote <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
             </a>
             <a
-              href="https://wa.me/10000000000"
+              href="https://wa.me/254142378150?text=Hi%2C%20I%27m%20interested%20in%20your%20web%20design%20services"
               target="_blank"
               rel="noopener noreferrer"
               className="group inline-flex items-center gap-2 rounded-full bg-emerald-500/20 border border-emerald-500/30 px-8 py-3.5 text-sm font-semibold text-emerald-400 hover:bg-emerald-500/30 transition"
@@ -1449,7 +1449,7 @@ function Contact() {
           {/* Left column */}
           <div className="lg:col-span-2 space-y-4">
             <a
-              href="https://wa.me/10000000000"
+              href="https://wa.me/254142378150?text=Hi%2C%20I%27m%20interested%20in%20your%20web%20design%20services"
               target="_blank"
               rel="noopener noreferrer"
               className="group flex items-center gap-4 rounded-3xl bg-gradient-to-br from-emerald-500 to-emerald-600 p-5 shadow-[0_20px_60px_-20px_rgba(16,185,129,0.7)] hover:scale-[1.01] transition"
@@ -1467,8 +1467,8 @@ function Contact() {
             </a>
 
             {[
-              { icon: Mail, label: "hello@joatkenya.com", href: "mailto:hello@joatkenya.com" },
-              { icon: Phone, label: "+1 (555) 000-0000", href: "tel:+15550000000" },
+              { icon: Mail, label: "joatkenya120@gmail.com", href: "mailto:joatkenya120@gmail.com" },
+              { icon: Phone, label: "+254 142 378 150", href: "tel:+254142378150" },
               { icon: MapPin, label: "Available Worldwide · Remote", href: "#" },
             ].map((c) => (
               <a
@@ -1529,7 +1529,7 @@ function Contact() {
                     with a detailed plan and free quote within 24 hours.
                   </p>
                   <a
-                    href="https://wa.me/10000000000"
+                    href="https://wa.me/254142378150?text=Hi%2C%20I%27m%20interested%20in%20your%20web%20design%20services"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="mt-8 inline-flex items-center gap-2 rounded-full bg-emerald-500 px-6 py-3 text-sm font-semibold hover:bg-emerald-400 transition"
@@ -1554,10 +1554,10 @@ function Contact() {
                   className="p-6 sm:p-8 space-y-4"
                 >
                   <div className="grid gap-4 sm:grid-cols-2">
-                    <ContactField label="Your Name" type="text" name="name" placeholder="John Smith" required />
-                    <ContactField label="Company / Business" type="text" name="company" placeholder="Acme Inc." />
-                    <ContactField label="Email Address" type="email" name="email" placeholder="you@company.com" required />
-                    <ContactField label="Phone Number" type="tel" name="phone" placeholder="+1 (555) 000-0000" />
+                    <ContactField label="Your Name" type="text" name="name" placeholder="" required />
+                    <ContactField label="Company / Business" type="text" name="company" placeholder="" />
+                    <ContactField label="Email Address" type="email" name="email" placeholder="" required />
+                    <ContactField label="Phone Number" type="tel" name="phone" placeholder="" />
                   </div>
 
                   <div className="grid gap-4 sm:grid-cols-3">
@@ -1737,7 +1737,7 @@ function StickyButtons() {
       {show && (
         <>
           <motion.a
-            href="https://wa.me/10000000000"
+            href="https://wa.me/254142378150?text=Hi%2C%20I%27m%20interested%20in%20your%20web%20design%20services"
             target="_blank"
             rel="noopener noreferrer"
             initial={{ opacity: 0, scale: 0.5 }}

@@ -54,6 +54,7 @@ import p3 from "@/assets/project-3.jpg";
 import p4 from "@/assets/project-4.jpg";
 import p5 from "@/assets/project-5.jpg";
 import p6 from "@/assets/project-6.jpg";
+import joatkenya from "@/assets/joatkenya.png";
 
 // ─── Route ────────────────────────────────────────────────────────────────────
 
@@ -756,7 +757,7 @@ function Services() {
 type Industry =
   | "All" | "Corporate" | "Real Estate" | "Education" | "Healthcare"
   | "Restaurant" | "Hotel" | "Church" | "NGO" | "E-Commerce"
-  | "Technology" | "Finance" | "Beauty";
+  | "Technology" | "Finance" | "Beauty" | "Agency";
 
 const PROJECTS: {
   title: string;
@@ -765,6 +766,7 @@ const PROJECTS: {
   img: string;
   tech: string[];
   features: string[];
+  liveUrl?: string;
 }[] = [
   { title: "Nexus Group", industry: "Corporate", desc: "Full corporate website with investor portal, careers section, and multilingual support.", img: p1, tech: ["Next.js", "TypeScript", "Tailwind"], features: ["Multilingual", "CMS Integration", "Job Board"] },
   { title: "Horizon Properties", industry: "Real Estate", desc: "Property listing platform with virtual tours, map search, and automated lead capture.", img: p2, tech: ["React", "Google Maps", "Strapi CMS"], features: ["Property Search", "Virtual Tours", "Lead Automation"] },
@@ -778,12 +780,13 @@ const PROJECTS: {
   { title: "TechVentures", industry: "Technology", desc: "SaaS platform website with interactive demos, pricing table, and AI onboarding.", img: p4, tech: ["React", "Framer Motion", "OpenAI"], features: ["Interactive Demo", "Pricing Table", "AI Onboarding"] },
   { title: "Capital Finance", industry: "Finance", desc: "Financial advisory website with client portal, calculators, and compliance pages.", img: p5, tech: ["Next.js", "TypeScript", "Tailwind"], features: ["Client Portal", "Calculators", "Compliance Ready"] },
   { title: "Glow Beauty Studio", industry: "Beauty", desc: "Beauty salon website with online booking, service menu, and before/after gallery.", img: p6, tech: ["React", "Booking System", "Tailwind"], features: ["Online Booking", "Service Menu", "Before/After Gallery"] },
+  { title: "Joat Kenya", industry: "Agency", desc: "Full agency website built for Joat Kenya showcasing services, portfolio, and client engagement.", img: joatkenya, tech: ["React", "Tailwind", "TypeScript"], features: ["Agency Showcase", "Services Section", "Contact & CTA"], liveUrl: "https://joatkenya-creator.github.io/joat-kenya-elevation" },
 ];
 
 const INDUSTRIES: Industry[] = [
   "All", "Corporate", "Real Estate", "Education", "Healthcare",
   "Restaurant", "Hotel", "Church", "NGO", "E-Commerce",
-  "Technology", "Finance", "Beauty",
+  "Technology", "Finance", "Beauty", "Agency",
 ];
 
 function Portfolio() {
@@ -881,12 +884,16 @@ function Portfolio() {
                     >
                       Build Similar <ArrowRight className="h-3.5 w-3.5" />
                     </a>
-                    <a
-                      href="#"
-                      className="inline-flex items-center gap-1.5 rounded-full glass px-4 py-2 text-xs font-semibold hover:bg-white/10"
-                    >
-                      Preview <ExternalLink className="h-3.5 w-3.5" />
-                    </a>
+                    {p.liveUrl && (
+                      <a
+                        href={p.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 rounded-full glass px-4 py-2 text-xs font-semibold hover:bg-white/10"
+                      >
+                        Live Site <ExternalLink className="h-3.5 w-3.5" />
+                      </a>
+                    )}
                   </div>
                 </div>
               </motion.article>

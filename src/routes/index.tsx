@@ -757,9 +757,8 @@ function Services() {
 // ─── Portfolio ────────────────────────────────────────────────────────────────
 
 type Industry =
-  | "All" | "Corporate" | "Real Estate" | "Education" | "Healthcare"
-  | "Restaurant" | "Hotel" | "Church" | "NGO" | "E-Commerce"
-  | "Technology" | "Finance" | "Beauty" | "Agency";
+  | "All" | "Real Estate" | "Education" | "Healthcare"
+  | "Restaurant" | "E-Commerce" | "Technology" | "Agency";
 
 const PROJECTS: {
   title: string;
@@ -768,29 +767,23 @@ const PROJECTS: {
   img: string;
   tech: string[];
   features: string[];
+  type: "live" | "demo";
   liveUrl?: string;
 }[] = [
-  { title: "Joat Kenya", industry: "Agency", desc: "Full agency website built for Joat Kenya showcasing services, portfolio, and client engagement.", img: joatkenya, tech: ["React", "Tailwind", "TypeScript"], features: ["Agency Showcase", "Services Section", "Contact & CTA"], liveUrl: "https://joatkenya.com/" },
-  { title: "The Estate Edit", industry: "Real Estate", desc: "Luxury estate sales and transition firm website for Kenya & East Africa, covering valuation, marketing, sale, and logistics.", img: estateedit, tech: ["React", "Tailwind", "TypeScript"], features: ["Luxury Listings", "Asset Review", "Commercial Liquidations"], liveUrl: "https://estateedit.org/" },
-  { title: "School Mate", industry: "Education", desc: "CBC mathematics e-learning platform for Kenyan students (Grades 7–9), with animated lessons and KJSEA-ready practice questions.", img: schoolmate, tech: ["React", "Tailwind", "M-Pesa"], features: ["Animated Lessons", "CBC Curriculum", "Pay with M-Pesa"], liveUrl: "https://schoolmate.co.ke/" },
-  { title: "Nexus Group", industry: "Corporate", desc: "Full corporate website with investor portal, careers section, and multilingual support.", img: p1, tech: ["Next.js", "TypeScript", "Tailwind"], features: ["Multilingual", "CMS Integration", "Job Board"] },
-  { title: "Horizon Properties", industry: "Real Estate", desc: "Property listing platform with virtual tours, map search, and automated lead capture.", img: p2, tech: ["React", "Google Maps", "Strapi CMS"], features: ["Property Search", "Virtual Tours", "Lead Automation"] },
-  { title: "Bright Academy", industry: "Education", desc: "School portal with e-learning modules, parent dashboard, and event calendar.", img: p3, tech: ["Next.js", "LMS", "Tailwind"], features: ["E-Learning", "Parent Portal", "Event Calendar"] },
-  { title: "MedCare Clinic", industry: "Healthcare", desc: "Healthcare website with online booking, doctor profiles, and patient portal.", img: p4, tech: ["React", "Booking API", "Node.js"], features: ["Appointment Booking", "Doctor Profiles", "Patient Portal"] },
-  { title: "La Bella Cucina", industry: "Restaurant", desc: "Restaurant website with online menu, table reservations, and food ordering.", img: p5, tech: ["React", "Stripe", "Tailwind"], features: ["Online Menu", "Reservations", "Food Ordering"] },
-  { title: "Grand Palms Resort", industry: "Hotel", desc: "Luxury hotel website with room booking engine, gallery, and AI concierge.", img: p6, tech: ["Next.js", "Booking Engine", "Framer Motion"], features: ["Room Booking", "Photo Gallery", "AI Concierge"] },
-  { title: "Grace City Church", industry: "Church", desc: "Modern church website with sermon streaming, event calendar, and online giving.", img: p1, tech: ["React", "Vimeo API", "Tailwind"], features: ["Sermon Streaming", "Event Calendar", "Online Giving"] },
-  { title: "Hope Foundation", industry: "NGO", desc: "NGO website with donation gateway, impact reports, and volunteer portal.", img: p2, tech: ["Next.js", "Stripe", "Sanity CMS"], features: ["Donation Gateway", "Impact Reports", "Volunteer Portal"] },
-  { title: "StyleHaven", industry: "E-Commerce", desc: "Fashion e-commerce store with 500+ SKUs, Stripe checkout, and loyalty program.", img: p3, tech: ["Next.js", "Shopify", "TypeScript"], features: ["500+ Products", "Stripe Checkout", "Loyalty Program"] },
-  { title: "TechVentures", industry: "Technology", desc: "SaaS platform website with interactive demos, pricing table, and AI onboarding.", img: p4, tech: ["React", "Framer Motion", "OpenAI"], features: ["Interactive Demo", "Pricing Table", "AI Onboarding"] },
-  { title: "Capital Finance", industry: "Finance", desc: "Financial advisory website with client portal, calculators, and compliance pages.", img: p5, tech: ["Next.js", "TypeScript", "Tailwind"], features: ["Client Portal", "Calculators", "Compliance Ready"] },
-  { title: "Glow Beauty Studio", industry: "Beauty", desc: "Beauty salon website with online booking, service menu, and before/after gallery.", img: p6, tech: ["React", "Booking System", "Tailwind"], features: ["Online Booking", "Service Menu", "Before/After Gallery"] },
+  { title: "Joat Kenya", industry: "Agency", desc: "Full agency website built for Joat Kenya showcasing services, portfolio, and client engagement.", img: joatkenya, tech: ["React", "Tailwind", "TypeScript"], features: ["Agency Showcase", "Services Section", "Contact & CTA"], type: "live", liveUrl: "https://joatkenya.com/" },
+  { title: "The Estate Edit", industry: "Real Estate", desc: "Luxury estate sales and transition firm website for Kenya & East Africa, covering valuation, marketing, sale, and logistics.", img: estateedit, tech: ["React", "Tailwind", "TypeScript"], features: ["Luxury Listings", "Asset Review", "Commercial Liquidations"], type: "live", liveUrl: "https://estateedit.org/" },
+  { title: "School Mate", industry: "Education", desc: "CBC mathematics e-learning platform for Kenyan students (Grades 7–9), with animated lessons and KJSEA-ready practice questions.", img: schoolmate, tech: ["React", "Tailwind", "M-Pesa"], features: ["Animated Lessons", "CBC Curriculum", "Pay with M-Pesa"], type: "live", liveUrl: "https://schoolmate.co.ke/" },
+  { title: "Horizon Properties", industry: "Real Estate", desc: "Property listing platform with virtual tours, map search, and automated lead capture.", img: p2, tech: ["React", "Google Maps", "Strapi CMS"], features: ["Property Search", "Virtual Tours", "Lead Automation"], type: "demo" },
+  { title: "Bright Academy", industry: "Education", desc: "School portal with e-learning modules, parent dashboard, and event calendar.", img: p3, tech: ["Next.js", "LMS", "Tailwind"], features: ["E-Learning", "Parent Portal", "Event Calendar"], type: "demo" },
+  { title: "MedCare Clinic", industry: "Healthcare", desc: "Healthcare website with online booking, doctor profiles, and patient portal.", img: p4, tech: ["React", "Booking API", "Node.js"], features: ["Appointment Booking", "Doctor Profiles", "Patient Portal"], type: "demo" },
+  { title: "La Bella Cucina", industry: "Restaurant", desc: "Restaurant website with online menu, table reservations, and food ordering.", img: p5, tech: ["React", "Stripe", "Tailwind"], features: ["Online Menu", "Reservations", "Food Ordering"], type: "demo" },
+  { title: "StyleHaven", industry: "E-Commerce", desc: "Fashion e-commerce store with 500+ SKUs, Stripe checkout, and loyalty program.", img: p3, tech: ["Next.js", "Shopify", "TypeScript"], features: ["500+ Products", "Stripe Checkout", "Loyalty Program"], type: "demo" },
+  { title: "TechVentures", industry: "Technology", desc: "SaaS platform website with interactive demos, pricing table, and AI onboarding.", img: p4, tech: ["React", "Framer Motion", "OpenAI"], features: ["Interactive Demo", "Pricing Table", "AI Onboarding"], type: "demo" },
 ];
 
 const INDUSTRIES: Industry[] = [
-  "All", "Corporate", "Real Estate", "Education", "Healthcare",
-  "Restaurant", "Hotel", "Church", "NGO", "E-Commerce",
-  "Technology", "Finance", "Beauty", "Agency",
+  "All", "Real Estate", "Education", "Healthcare",
+  "Restaurant", "E-Commerce", "Technology", "Agency",
 ];
 
 function Portfolio() {
@@ -851,6 +844,9 @@ function Portfolio() {
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0B0F19] via-transparent to-transparent" />
                   <span className="absolute top-3 left-3 rounded-full glass px-3 py-1 text-[11px] uppercase tracking-widest">
                     {p.industry}
+                  </span>
+                  <span className={`absolute top-3 right-3 rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-widest ${p.type === "live" ? "bg-emerald-500/20 text-emerald-400 border border-emerald-500/30" : "bg-white/10 text-white/50 border border-white/10"}`}>
+                    {p.type === "live" ? "● Live" : "Demo"}
                   </span>
                 </div>
 

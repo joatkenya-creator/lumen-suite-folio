@@ -1431,6 +1431,49 @@ const TIMELINE_OPTIONS = ["ASAP", "Within 1 month", "1–3 months", "3–6 month
 
 function Contact() {
   const [sent, setSent] = useState(false);
+  const [loading, setLoading] = useState(false);
+
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setLoading(true);
+
+    const data = new FormData(e.currentTarget);
+    const fields = Object.fromEntries(data.entries()) as Record<string, string>;
+
+    // Send email via Web3Forms
+    try {
+      await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          access_key: "YOUR_WEB3FORMS_ACCESS_KEY",
+          subject: `New Project Brief from ${fields.name}`,
+          from_name: "Lumen Studio Website",
+          ...fields,
+        }),
+      });
+    } catch (_) {
+      // fail silently — WhatsApp message still goes through
+    }
+
+    // Open WhatsApp with a pre-filled summary
+    const msg = [
+      `Hi, I'd like to discuss a project!`,
+      `*Name:* ${fields.name}`,
+      fields.company ? `*Company:* ${fields.company}` : null,
+      `*Email:* ${fields.email}`,
+      fields.phone ? `*Phone:* ${fields.phone}` : null,
+      fields.industry ? `*Industry:* ${fields.industry}` : null,
+      fields.budget ? `*Budget:* ${fields.budget}` : null,
+      fields.timeline ? `*Timeline:* ${fields.timeline}` : null,
+      fields.message ? `*Project:* ${fields.message}` : null,
+    ].filter(Boolean).join("\n");
+
+    window.open(`https://wa.me/254748176338?text=${encodeURIComponent(msg)}`, "_blank");
+
+    setLoading(false);
+    setSent(true);
+  }
 
   return (
     <section id="contact" className="relative py-24 sm:py-32">
@@ -1546,7 +1589,7 @@ function Contact() {
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
-                  onSubmit={(e) => { e.preventDefault(); setSent(true); }}
+                  onSubmit={handleSubmit}
                   className="p-6 sm:p-8 space-y-4"
                 >
                   <div className="grid gap-4 sm:grid-cols-2">
@@ -1576,9 +1619,10 @@ function Contact() {
 
                   <button
                     type="submit"
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-full gradient-brand px-6 py-3.5 text-sm font-semibold shadow-[0_20px_60px_-20px_rgba(124,58,237,0.7)] hover:scale-[1.01] transition"
+                    disabled={loading}
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-full gradient-brand px-6 py-3.5 text-sm font-semibold shadow-[0_20px_60px_-20px_rgba(124,58,237,0.7)] hover:scale-[1.01] transition disabled:opacity-70 disabled:cursor-not-allowed disabled:scale-100"
                   >
-                    Send Project Brief <ArrowRight className="h-4 w-4" />
+                    {loading ? "Sending…" : <> Send Project Brief <ArrowRight className="h-4 w-4" /> </>}
                   </button>
                 </motion.form>
               )}

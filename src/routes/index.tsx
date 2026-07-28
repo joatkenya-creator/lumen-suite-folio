@@ -770,11 +770,12 @@ const PROJECTS: {
   features: string[];
   liveUrl?: string;
 }[] = [
+  { title: "Joat Kenya", industry: "Agency", desc: "Full agency website built for Joat Kenya showcasing services, portfolio, and client engagement.", img: joatkenya, tech: ["React", "Tailwind", "TypeScript"], features: ["Agency Showcase", "Services Section", "Contact & CTA"], liveUrl: "https://joatkenya.com/" },
+  { title: "The Estate Edit", industry: "Real Estate", desc: "Luxury estate sales and transition firm website for Kenya & East Africa, covering valuation, marketing, sale, and logistics.", img: estateedit, tech: ["React", "Tailwind", "TypeScript"], features: ["Luxury Listings", "Asset Review", "Commercial Liquidations"], liveUrl: "https://estateedit.org/" },
+  { title: "School Mate", industry: "Education", desc: "CBC mathematics e-learning platform for Kenyan students (Grades 7–9), with animated lessons and KJSEA-ready practice questions.", img: schoolmate, tech: ["React", "Tailwind", "M-Pesa"], features: ["Animated Lessons", "CBC Curriculum", "Pay with M-Pesa"], liveUrl: "https://schoolmate.co.ke/" },
   { title: "Nexus Group", industry: "Corporate", desc: "Full corporate website with investor portal, careers section, and multilingual support.", img: p1, tech: ["Next.js", "TypeScript", "Tailwind"], features: ["Multilingual", "CMS Integration", "Job Board"] },
   { title: "Horizon Properties", industry: "Real Estate", desc: "Property listing platform with virtual tours, map search, and automated lead capture.", img: p2, tech: ["React", "Google Maps", "Strapi CMS"], features: ["Property Search", "Virtual Tours", "Lead Automation"] },
-  { title: "The Estate Edit", industry: "Real Estate", desc: "Luxury estate sales and transition firm website for Kenya & East Africa, covering valuation, marketing, sale, and logistics.", img: estateedit, tech: ["React", "Tailwind", "TypeScript"], features: ["Luxury Listings", "Asset Review", "Commercial Liquidations"], liveUrl: "https://estateedit.org/" },
   { title: "Bright Academy", industry: "Education", desc: "School portal with e-learning modules, parent dashboard, and event calendar.", img: p3, tech: ["Next.js", "LMS", "Tailwind"], features: ["E-Learning", "Parent Portal", "Event Calendar"] },
-  { title: "School Mate", industry: "Education", desc: "CBC mathematics e-learning platform for Kenyan students (Grades 7–9), with animated lessons and KJSEA-ready practice questions.", img: schoolmate, tech: ["React", "Tailwind", "M-Pesa"], features: ["Animated Lessons", "CBC Curriculum", "Pay with M-Pesa"], liveUrl: "https://schoolmate.co.ke/" },
   { title: "MedCare Clinic", industry: "Healthcare", desc: "Healthcare website with online booking, doctor profiles, and patient portal.", img: p4, tech: ["React", "Booking API", "Node.js"], features: ["Appointment Booking", "Doctor Profiles", "Patient Portal"] },
   { title: "La Bella Cucina", industry: "Restaurant", desc: "Restaurant website with online menu, table reservations, and food ordering.", img: p5, tech: ["React", "Stripe", "Tailwind"], features: ["Online Menu", "Reservations", "Food Ordering"] },
   { title: "Grand Palms Resort", industry: "Hotel", desc: "Luxury hotel website with room booking engine, gallery, and AI concierge.", img: p6, tech: ["Next.js", "Booking Engine", "Framer Motion"], features: ["Room Booking", "Photo Gallery", "AI Concierge"] },
@@ -784,7 +785,6 @@ const PROJECTS: {
   { title: "TechVentures", industry: "Technology", desc: "SaaS platform website with interactive demos, pricing table, and AI onboarding.", img: p4, tech: ["React", "Framer Motion", "OpenAI"], features: ["Interactive Demo", "Pricing Table", "AI Onboarding"] },
   { title: "Capital Finance", industry: "Finance", desc: "Financial advisory website with client portal, calculators, and compliance pages.", img: p5, tech: ["Next.js", "TypeScript", "Tailwind"], features: ["Client Portal", "Calculators", "Compliance Ready"] },
   { title: "Glow Beauty Studio", industry: "Beauty", desc: "Beauty salon website with online booking, service menu, and before/after gallery.", img: p6, tech: ["React", "Booking System", "Tailwind"], features: ["Online Booking", "Service Menu", "Before/After Gallery"] },
-  { title: "Joat Kenya", industry: "Agency", desc: "Full agency website built for Joat Kenya showcasing services, portfolio, and client engagement.", img: joatkenya, tech: ["React", "Tailwind", "TypeScript"], features: ["Agency Showcase", "Services Section", "Contact & CTA"], liveUrl: "https://joatkenya.com/" },
 ];
 
 const INDUSTRIES: Industry[] = [

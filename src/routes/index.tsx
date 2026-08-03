@@ -949,7 +949,7 @@ function CTABanner() {
               Get Free Quote <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
             </a>
             <a
-              href="https://wa.me/254748176338?text=Hi%2C%20I%27m%20interested%20in%20your%20web%20design%20services"
+              href="https://api.whatsapp.com/send?phone=254748176338&text=Hi%2C%20I%27m%20interested%20in%20your%20web%20design%20services"
               target="_blank"
               rel="noopener noreferrer"
               className="group inline-flex items-center gap-2 rounded-full bg-emerald-500/20 border border-emerald-500/30 px-8 py-3.5 text-sm font-semibold text-emerald-400 hover:bg-emerald-500/30 transition"
@@ -1469,7 +1469,7 @@ function Contact() {
       fields.message ? `*Project:* ${fields.message}` : null,
     ].filter(Boolean).join("\n");
 
-    window.open(`https://wa.me/254748176338?text=${encodeURIComponent(msg)}`, "_blank");
+    window.open(`https://api.whatsapp.com/send?phone=254748176338&text=${encodeURIComponent(msg)}`, "_blank");
 
     setLoading(false);
     setSent(true);
@@ -1488,7 +1488,7 @@ function Contact() {
           {/* Left column */}
           <div className="lg:col-span-2 space-y-4">
             <a
-              href="https://wa.me/254748176338?text=Hi%2C%20I%27m%20interested%20in%20your%20web%20design%20services"
+              href="https://api.whatsapp.com/send?phone=254748176338&text=Hi%2C%20I%27m%20interested%20in%20your%20web%20design%20services"
               target="_blank"
               rel="noopener noreferrer"
               className="group flex items-center gap-4 rounded-3xl bg-gradient-to-br from-emerald-500 to-emerald-600 p-5 shadow-[0_20px_60px_-20px_rgba(16,185,129,0.7)] hover:scale-[1.01] transition"
@@ -1568,7 +1568,7 @@ function Contact() {
                     with a detailed plan and free quote within 24 hours.
                   </p>
                   <a
-                    href="https://wa.me/254748176338?text=Hi%2C%20I%27m%20interested%20in%20your%20web%20design%20services"
+                    href="https://api.whatsapp.com/send?phone=254748176338&text=Hi%2C%20I%27m%20interested%20in%20your%20web%20design%20services"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="mt-8 inline-flex items-center gap-2 rounded-full bg-emerald-500 px-6 py-3 text-sm font-semibold hover:bg-emerald-400 transition"
@@ -1811,7 +1811,7 @@ function WhatsAppWidget() {
 
             {/* CTA */}
             <a
-              href="https://wa.me/254748176338?text=Hi%2C%20I%27m%20interested%20in%20your%20web%20design%20services"
+              href="https://api.whatsapp.com/send?phone=254748176338&text=Hi%2C%20I%27m%20interested%20in%20your%20web%20design%20services"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-600 transition-colors text-white font-semibold text-sm py-3"

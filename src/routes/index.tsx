@@ -57,6 +57,7 @@ import p6 from "@/assets/project-6.jpg";
 import joatkenya from "@/assets/joatkenya.png";
 import estateedit from "@/assets/estateedit.png";
 import schoolmate from "@/assets/schoolmate.png";
+import nyamnscram from "@/assets/nyamnscram.png";
 
 // ─── Route ────────────────────────────────────────────────────────────────────
 
@@ -773,7 +774,7 @@ const PROJECTS: {
   { title: "Joat Kenya", industry: "Agency", desc: "Full agency website built for Joat Kenya showcasing services, portfolio, and client engagement.", img: joatkenya, tech: ["React", "Tailwind", "TypeScript"], features: ["Agency Showcase", "Services Section", "Contact & CTA"], type: "live", liveUrl: "https://joatkenya.com/" },
   { title: "The Estate Edit", industry: "Real Estate", desc: "Luxury estate sales and transition firm website for Kenya & East Africa, covering valuation, marketing, sale, and logistics.", img: estateedit, tech: ["React", "Tailwind", "TypeScript"], features: ["Luxury Listings", "Asset Review", "Commercial Liquidations"], type: "live", liveUrl: "https://estateedit.org/" },
   { title: "School Mate", industry: "Education", desc: "CBC mathematics e-learning platform for Kenyan students (Grades 7–9), with animated lessons and KJSEA-ready practice questions.", img: schoolmate, tech: ["React", "Tailwind", "M-Pesa"], features: ["Animated Lessons", "CBC Curriculum", "Pay with M-Pesa"], type: "live", liveUrl: "https://schoolmate.co.ke/" },
-  { title: "Nyam & Scram", industry: "Restaurant", desc: "Full-stack food ordering platform for an authentic Jamaican eatery — menu management, order tracking, catering bookings, and Telegram kitchen alerts.", img: p1, tech: ["Node.js", "PostgreSQL", "Tailwind"], features: ["Online Ordering", "Admin Dashboard", "Telegram Alerts"], type: "demo" },
+  { title: "Nyam & Scram", industry: "Restaurant", desc: "Full-stack food ordering platform for an authentic Jamaican eatery — menu management, order tracking, catering bookings, and Telegram kitchen alerts.", img: nyamnscram, tech: ["Node.js", "PostgreSQL", "Tailwind"], features: ["Online Ordering", "Admin Dashboard", "Telegram Alerts"], type: "live", liveUrl: "https://nyamnscram.com/" },
   { title: "Horizon Properties", industry: "Real Estate", desc: "Property listing platform with virtual tours, map search, and automated lead capture.", img: p2, tech: ["React", "Google Maps", "Strapi CMS"], features: ["Property Search", "Virtual Tours", "Lead Automation"], type: "demo" },
   { title: "Bright Academy", industry: "Education", desc: "School portal with e-learning modules, parent dashboard, and event calendar.", img: p3, tech: ["Next.js", "LMS", "Tailwind"], features: ["E-Learning", "Parent Portal", "Event Calendar"], type: "demo" },
   { title: "MedCare Clinic", industry: "Healthcare", desc: "Healthcare website with online booking, doctor profiles, and patient portal.", img: p4, tech: ["React", "Booking API", "Node.js"], features: ["Appointment Booking", "Doctor Profiles", "Patient Portal"], type: "demo" },

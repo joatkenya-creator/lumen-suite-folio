@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { motion, useScroll, useSpring, AnimatePresence, useInView } from "framer-motion";
+import { motion, useScroll, useSpring, AnimatePresence } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import {
   ArrowRight,
@@ -11,7 +11,6 @@ import {
   MessageCircle,
   Star,
   ChevronDown,
-  ChevronUp,
   ExternalLink,
   Rocket,
   Sparkles,
@@ -45,6 +44,7 @@ import {
   Landmark,
   Bed,
   Briefcase,
+  AlertTriangle,
 } from "lucide-react";
 
 import heroBg from "@/assets/hero-bg.jpg";
@@ -148,29 +148,6 @@ function useCountUp(target: number, inView: boolean, duration = 1600) {
   return value;
 }
 
-function AnimatedStat({
-  value,
-  suffix,
-  label,
-}: {
-  value: number;
-  suffix: string;
-  label: string;
-}) {
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true });
-  const n = useCountUp(value, inView);
-  return (
-    <div ref={ref} className="glass gradient-border rounded-3xl p-6 text-center">
-      <div className="font-display text-4xl font-semibold gradient-text">
-        {n}
-        {suffix}
-      </div>
-      <div className="mt-2 text-xs uppercase tracking-widest text-white/50">{label}</div>
-    </div>
-  );
-}
-
 // ─── Navigation ───────────────────────────────────────────────────────────────
 
 const NAV = [
@@ -179,6 +156,7 @@ const NAV = [
   { label: "Portfolio", href: "#portfolio" },
   { label: "Pricing", href: "#pricing" },
   { label: "Process", href: "#process" },
+  { label: "FAQ", href: "#faq" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -188,7 +166,7 @@ function Nav() {
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
     onScroll();
-    window.addEventListener("scroll", onScroll);
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
@@ -237,7 +215,8 @@ function Nav() {
           <button
             className="md:hidden grid h-10 w-10 place-items-center rounded-xl glass"
             onClick={() => setOpen((v) => !v)}
-            aria-label="Toggle menu"
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
           >
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -325,13 +304,15 @@ function HeroBrowserMockup() {
               <div className="h-7 w-24 rounded-full gradient-brand" />
               <div className="h-7 w-24 rounded-full bg-white/10" />
             </div>
-            {/* Mini stat cards */}
+            {/* Mini portfolio thumbnails */}
             <div className="grid grid-cols-4 gap-2 mb-4">
-              {["200+", "150+", "8+", "15+"].map((v) => (
-                <div key={v} className="glass rounded-xl p-2 text-center">
-                  <div className="text-[10px] font-bold gradient-text">{v}</div>
-                  <div className="mt-1 h-1 w-full rounded-full bg-white/5" />
-                </div>
+              {[
+                "from-[#2563EB]/50 to-[#7C3AED]/50",
+                "from-[#7C3AED]/50 to-[#06B6D4]/50",
+                "from-[#06B6D4]/50 to-[#2563EB]/50",
+                "from-[#2563EB]/50 to-[#06B6D4]/50",
+              ].map((c, i) => (
+                <div key={i} className={`rounded-xl bg-gradient-to-br ${c} aspect-video`} />
               ))}
             </div>
           </div>
@@ -528,17 +509,14 @@ function Hero() {
 // ─── Client Logos Strip ───────────────────────────────────────────────────────
 
 const CLIENTS = [
-  "Nexus Corp", "Aurora Capital", "Bright Academy", "MedCare Group",
-  "La Bella Cucina", "Grand Palms", "Hope Foundation", "TechVentures",
-  "Premier Law", "StyleHaven", "Horizon Realty", "BuildRight",
-  "Global Travel Co", "City Church", "FashionForward", "Capital Finance",
+  "Joat Kenya", "The Estate Edit", "School Mate", "Nyam & Scram", "Amares Big Planet",
 ];
 
 function ClientLogos() {
   return (
     <section className="relative py-10 overflow-hidden border-y border-white/5">
       <p className="mb-6 text-center text-xs uppercase tracking-widest text-white/30">
-        Trusted by businesses across every industry
+        Clients we've built for
       </p>
       <div className="overflow-hidden">
         <div className="animate-marquee flex gap-12 whitespace-nowrap">
@@ -616,15 +594,38 @@ function About() {
             </div>
           </motion.div>
 
-          {/* Right: animated stat grid */}
+          {/* Right: live client portfolio proof */}
           <div className="grid grid-cols-2 gap-4">
             {[
-              { value: 200, suffix: "+", label: "Websites Built" },
-              { value: 150, suffix: "+", label: "Happy Clients" },
-              { value: 8, suffix: "+", label: "Years Experience" },
-              { value: 15, suffix: "+", label: "Industries Served" },
-            ].map((s) => (
-              <AnimatedStat key={s.label} {...s} />
+              { title: "Joat Kenya", industry: "Agency", img: joatkenya, url: "https://joatkenya.com/" },
+              { title: "School Mate", industry: "Education", img: schoolmate, url: "https://schoolmate.co.ke/" },
+              { title: "Nyam & Scram", industry: "Restaurant", img: nyamnscram, url: "https://nyamnscram.com/" },
+              { title: "The Estate Edit", industry: "Real Estate", img: estateedit, url: "https://estateedit.org/" },
+            ].map((p) => (
+              <motion.a
+                key={p.title}
+                href={p.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                {...fadeUp}
+                whileHover={{ y: -4 }}
+                className="group relative glass gradient-border rounded-2xl overflow-hidden"
+              >
+                <img
+                  src={p.img}
+                  alt={`${p.title} website`}
+                  loading="lazy"
+                  className="aspect-video w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0B0F19]/90 via-transparent to-transparent" />
+                <div className="absolute bottom-0 left-0 right-0 p-3">
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm font-semibold leading-tight">{p.title}</span>
+                    <ExternalLink className="h-3.5 w-3.5 text-white/50 group-hover:text-white transition shrink-0" />
+                  </div>
+                  <span className="text-xs text-white/50">{p.industry}</span>
+                </div>
+              </motion.a>
             ))}
           </div>
         </div>
@@ -706,16 +707,18 @@ function Services() {
           ))}
         </div>
 
-        {!showAll && (
-          <div className="mt-8 text-center">
-            <button
-              onClick={() => setShowAll(true)}
-              className="inline-flex items-center gap-2 rounded-full glass px-6 py-3 text-sm font-medium text-white/70 hover:text-white hover:bg-white/10 transition"
-            >
-              See All 14 Website Types <ChevronDown className="h-4 w-4" />
-            </button>
-          </div>
-        )}
+        <div className="mt-8 text-center">
+          <button
+            onClick={() => setShowAll((v) => !v)}
+            className="inline-flex items-center gap-2 rounded-full glass px-6 py-3 text-sm font-medium text-white/70 hover:text-white hover:bg-white/10 transition"
+          >
+            {showAll ? (
+              <>Show Fewer <ChevronDown className="h-4 w-4 rotate-180" /></>
+            ) : (
+              <>See All 14 Website Types <ChevronDown className="h-4 w-4" /></>
+            )}
+          </button>
+        </div>
 
         <div className="mt-20">
           <h3 className="mb-8 text-center font-display text-2xl font-semibold gradient-text">
@@ -850,7 +853,7 @@ function Portfolio() {
                     {p.industry}
                   </span>
                   <span className={`absolute top-3 right-3 rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-widest ${p.type === "live" ? "bg-emerald-500/20 text-emerald-400 border border-emerald-500/30" : "bg-white/10 text-white/50 border border-white/10"}`}>
-                    {p.type === "live" ? "● Live" : "Demo"}
+                    {p.type === "live" ? "● Live" : "Concept"}
                   </span>
                 </div>
 
@@ -866,17 +869,6 @@ function Portfolio() {
                       >
                         <Check className="h-3 w-3 text-[#7C3AED]" />
                         {f}
-                      </span>
-                    ))}
-                  </div>
-
-                  <div className="mt-3 flex flex-wrap gap-1.5">
-                    {p.tech.map((t) => (
-                      <span
-                        key={t}
-                        className="rounded-full border border-white/10 bg-white/5 px-2.5 py-0.5 text-[11px] text-white/50"
-                      >
-                        {t}
                       </span>
                     ))}
                   </div>
@@ -928,8 +920,6 @@ function CTABanner() {
     <section className="relative py-20 overflow-hidden">
       <div className="absolute inset-0 bg-gradient-to-r from-[#2563EB]/15 via-[#7C3AED]/20 to-[#06B6D4]/15" />
       <div className="absolute inset-0 bg-grid opacity-20" />
-      <div className="absolute inset-y-0 left-0 w-1 gradient-brand" />
-      <div className="absolute inset-y-0 right-0 w-1 gradient-brand" />
       <div className="relative mx-auto max-w-4xl px-4 sm:px-6 text-center">
         <motion.div {...fadeUp}>
           <span className="inline-flex items-center gap-2 rounded-full glass px-3 py-1 text-xs font-medium tracking-wider uppercase text-white/70 mb-6">
@@ -937,12 +927,12 @@ function CTABanner() {
             Free Consultation
           </span>
           <h2 className="font-display text-3xl font-semibold sm:text-4xl lg:text-5xl">
-            Ready to build your{" "}
-            <span className="gradient-text">dream website?</span>
+            Your next customer is{" "}
+            <span className="gradient-text">searching for you right now.</span>
           </h2>
           <p className="mt-4 text-lg text-white/60 max-w-2xl mx-auto">
             Join 150+ businesses that trust Joat Kenya Craft Smith to grow their online
-            presence. Tell us your idea — we'll respond with a free plan within
+            presence. Tell us your idea — we'll respond with a detailed proposal within
             24 hours.
           </p>
           <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
@@ -1153,6 +1143,9 @@ function Pricing() {
             Get a free custom quote →
           </a>
         </p>
+        <p className="mt-2 text-center text-xs text-white/50">
+          Equivalent from approx. KES 104,000 · Pay via M-Pesa, bank transfer, or Stripe
+        </p>
       </div>
     </section>
   );
@@ -1216,87 +1209,6 @@ function Process() {
   );
 }
 
-// ─── Testimonials ─────────────────────────────────────────────────────────────
-
-const TESTIMONIALS = [
-  { name: "Sofia Alvarez", role: "CEO, Nexus Corp", initials: "SA", color: "from-[#2563EB] to-[#7C3AED]", quote: "Joat Kenya Craft Smith rebuilt our company website from scratch. The result was stunning — organic traffic doubled in 3 months and our sales team loves sending the link to prospects.", rating: 5 },
-  { name: "Marcus Chen", role: "Founder, TechVentures", initials: "MC", color: "from-[#7C3AED] to-[#06B6D4]", quote: "The AI chatbot they built now handles 60% of our support inquiries automatically. Best technology investment we made this year. Response time dropped from hours to seconds.", rating: 5 },
-  { name: "Dr. Priya Nair", role: "Director, MedCare Clinic", initials: "PN", color: "from-[#06B6D4] to-[#2563EB]", quote: "Our new healthcare website with online booking completely transformed patient intake. Appointment requests increased 40% in the first month after launch.", rating: 5 },
-  { name: "James Okafor", role: "Managing Partner, Premier Law Group", initials: "JO", color: "from-[#2563EB] to-[#06B6D4]", quote: "Professional, detail-oriented, and they truly understand what law firms need. Our new website projects the authority and trust our clients expect from day one.", rating: 5 },
-  { name: "Amara Diallo", role: "Executive Director, Hope Foundation", initials: "AD", color: "from-[#7C3AED] to-[#2563EB]", quote: "Our NGO website now tells our story beautifully and online donations increased 65% since launch. Joat Kenya Craft Smith understood our mission and delivered beyond all expectations.", rating: 5 },
-];
-
-function Testimonials() {
-  const [i, setI] = useState(0);
-  useEffect(() => {
-    const t = setInterval(() => setI((v) => (v + 1) % TESTIMONIALS.length), 6000);
-    return () => clearInterval(t);
-  }, []);
-  const t = TESTIMONIALS[i];
-
-  return (
-    <section id="testimonials" className="relative py-24 sm:py-32">
-      <div className="mx-auto max-w-4xl px-4 sm:px-6">
-        <SectionHeader
-          eyebrow="Client Love"
-          title="Results that speak for themselves"
-          subtitle="Don't take our word for it — hear from the businesses we've helped grow."
-        />
-        <div className="relative mt-14">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-              transition={{ duration: 0.5 }}
-              className="glass gradient-border rounded-3xl p-8 sm:p-12 text-center"
-            >
-              {/* Avatar */}
-              <div className="flex justify-center mb-6">
-                <div
-                  className={`grid h-16 w-16 place-items-center rounded-full bg-gradient-to-br ${t.color} text-white font-display text-xl font-semibold shadow-[0_10px_30px_-10px_rgba(124,58,237,0.6)]`}
-                >
-                  {t.initials}
-                </div>
-              </div>
-
-              {/* Stars */}
-              <div className="flex justify-center gap-1">
-                {Array.from({ length: t.rating }).map((_, k) => (
-                  <Star key={k} className="h-5 w-5 fill-[#7C3AED] text-[#7C3AED]" />
-                ))}
-              </div>
-
-              <p className="mt-6 font-display text-xl sm:text-2xl leading-relaxed text-white/90">
-                "{t.quote}"
-              </p>
-
-              <div className="mt-6">
-                <div className="font-semibold">{t.name}</div>
-                <div className="text-sm text-white/50">{t.role}</div>
-              </div>
-            </motion.div>
-          </AnimatePresence>
-
-          <div className="mt-6 flex justify-center gap-2">
-            {TESTIMONIALS.map((_, k) => (
-              <button
-                key={k}
-                onClick={() => setI(k)}
-                className={`h-1.5 rounded-full transition-all ${
-                  k === i ? "w-8 gradient-brand" : "w-3 bg-white/20"
-                }`}
-                aria-label={`Testimonial ${k + 1}`}
-              />
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 // ─── FAQ ──────────────────────────────────────────────────────────────────────
 
 const FAQS = [
@@ -1326,14 +1238,11 @@ function FAQ() {
               <div key={f.q} className="glass rounded-2xl overflow-hidden">
                 <button
                   onClick={() => setOpen(isOpen ? null : i)}
+                  aria-expanded={isOpen}
                   className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left"
                 >
                   <span className="font-medium">{f.q}</span>
-                  {isOpen ? (
-                    <ChevronUp className="h-5 w-5 shrink-0 text-white/60" />
-                  ) : (
-                    <ChevronDown className="h-5 w-5 shrink-0 text-white/60" />
-                  )}
+                  <ChevronDown className={`h-5 w-5 shrink-0 text-white/60 transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`} />
                 </button>
                 <AnimatePresence initial={false}>
                   {isOpen && (
@@ -1365,62 +1274,6 @@ function FAQ() {
   );
 }
 
-// ─── Blog ─────────────────────────────────────────────────────────────────────
-
-const POSTS = [
-  { tag: "Web Design", gradient: "from-[#2563EB] to-[#7C3AED]", title: "10 design patterns that separate premium websites from average ones", date: "May 20, 2026" },
-  { tag: "SEO", gradient: "from-[#7C3AED] to-[#06B6D4]", title: "Core Web Vitals in 2026: the metrics that still drive search rankings", date: "Apr 12, 2026" },
-  { tag: "AI", gradient: "from-[#06B6D4] to-[#2563EB]", title: "How AI chatbots are transforming customer support on business websites", date: "Mar 28, 2026" },
-  { tag: "E-commerce", gradient: "from-[#2563EB] to-[#06B6D4]", title: "Conversion rate optimization: 8 proven patterns that increase online sales", date: "Mar 05, 2026" },
-];
-
-function Blog() {
-  return (
-    <section id="blog" className="relative py-24 sm:py-32">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <SectionHeader
-          eyebrow="Insights"
-          title="Web design tips & industry insights"
-          subtitle="Expert articles on web design, SEO, AI, and digital growth for businesses."
-        />
-        <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-          {POSTS.map((post, i) => (
-            <motion.a
-              key={post.title}
-              href="#"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.06 }}
-              whileHover={{ y: -6 }}
-              className="group glass gradient-border rounded-3xl overflow-hidden flex flex-col"
-            >
-              {/* Gradient header image */}
-              <div className={`h-32 bg-gradient-to-br ${post.gradient} relative overflow-hidden`}>
-                <div className="absolute inset-0 bg-grid opacity-30" />
-                <div className="absolute bottom-3 left-4">
-                  <span className="rounded-full bg-white/15 backdrop-blur px-3 py-1 text-[11px] uppercase tracking-widest text-white">
-                    {post.tag}
-                  </span>
-                </div>
-              </div>
-              <div className="p-5 flex flex-col flex-1">
-                <h3 className="font-display text-base font-semibold leading-snug group-hover:gradient-text transition flex-1">
-                  {post.title}
-                </h3>
-                <div className="mt-4 flex items-center justify-between text-xs text-white/40">
-                  <span>{post.date}</span>
-                  <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                </div>
-              </div>
-            </motion.a>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
 // ─── Contact ──────────────────────────────────────────────────────────────────
 
 const INDUSTRY_LIST = [
@@ -1430,34 +1283,41 @@ const INDUSTRY_LIST = [
   "Technology / SaaS", "Finance / Banking", "Beauty / Wellness",
   "Construction", "Law Firm", "Travel / Tourism", "Other",
 ];
-const BUDGET_OPTIONS = ["< $500", "$500 – $1,500", "$1,500 – $5,000", "$5,000 – $15,000", "$15,000+"];
+const BUDGET_OPTIONS = ["Under $1,500", "$1,500 – $5,000", "$5,000 – $15,000", "$15,000+", "Custom / Let's Discuss"];
 const TIMELINE_OPTIONS = ["ASAP", "Within 1 month", "1–3 months", "3–6 months", "Flexible"];
 
 function Contact() {
   const [sent, setSent] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [emailError, setEmailError] = useState(false);
+  const [sendFailed, setSendFailed] = useState(false);
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setLoading(true);
+    setEmailError(false);
+    setSendFailed(false);
 
     const data = new FormData(e.currentTarget);
     const fields = Object.fromEntries(data.entries()) as Record<string, string>;
 
     // Send email via Web3Forms
+    let emailSent = true;
     try {
-      await fetch("https://api.web3forms.com/submit", {
+      const res = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
-          access_key: "YOUR_WEB3FORMS_ACCESS_KEY",
+          access_key: "80bea2f8-16a3-4c0a-97ff-e2f3aecca7b2",
           subject: `New Project Brief from ${fields.name}`,
-          from_name: "Lumen Studio Website",
+          from_name: "Joat Kenya Craft Smith",
           ...fields,
         }),
       });
+      if (!res.ok) { emailSent = false; setEmailError(true); }
     } catch (_) {
-      // fail silently — WhatsApp message still goes through
+      emailSent = false;
+      setEmailError(true);
     }
 
     // Open WhatsApp with a pre-filled summary
@@ -1473,10 +1333,20 @@ function Contact() {
       fields.message ? `*Project:* ${fields.message}` : null,
     ].filter(Boolean).join("\n");
 
-    window.open(`https://api.whatsapp.com/send?phone=254748176338&text=${encodeURIComponent(msg)}`, "_blank");
+    const waPopup = window.open(
+      `https://api.whatsapp.com/send?phone=254748176338&text=${encodeURIComponent(msg)}`,
+      "_blank",
+    );
+    const waBlocked = waPopup === null;
 
     setLoading(false);
-    setSent(true);
+
+    if (waBlocked && !emailSent) {
+      // Both channels failed — show a real error with direct contacts
+      setSendFailed(true);
+    } else {
+      setSent(true);
+    }
   }
 
   return (
@@ -1512,26 +1382,38 @@ function Contact() {
             {[
               { icon: Mail, label: "joatkenya120@gmail.com", href: "mailto:joatkenya120@gmail.com" },
               { icon: Phone, label: "+254 142 378 150", href: "tel:+254142378150" },
-              { icon: MapPin, label: "Available Worldwide · Remote", href: "#" },
-            ].map((c) => (
-              <a
-                key={c.label}
-                href={c.href}
-                className="flex items-center gap-4 glass rounded-2xl p-4 hover:bg-white/10 transition"
-              >
-                <span className="grid h-10 w-10 place-items-center rounded-xl gradient-brand">
-                  <c.icon className="h-5 w-5" />
-                </span>
-                <span className="text-sm text-white/80">{c.label}</span>
-              </a>
-            ))}
+              { icon: MapPin, label: "Nairobi, Kenya · Remote-first", href: null },
+            ].map((c) =>
+              c.href ? (
+                <a
+                  key={c.label}
+                  href={c.href}
+                  className="flex items-center gap-4 glass rounded-2xl p-4 hover:bg-white/10 transition"
+                >
+                  <span className="grid h-10 w-10 place-items-center rounded-xl gradient-brand">
+                    <c.icon className="h-5 w-5" />
+                  </span>
+                  <span className="text-sm text-white/80">{c.label}</span>
+                </a>
+              ) : (
+                <div
+                  key={c.label}
+                  className="flex items-center gap-4 glass rounded-2xl p-4"
+                >
+                  <span className="grid h-10 w-10 place-items-center rounded-xl gradient-brand">
+                    <c.icon className="h-5 w-5" />
+                  </span>
+                  <span className="text-sm text-white/80">{c.label}</span>
+                </div>
+              )
+            )}
 
             <div className="glass rounded-2xl p-5">
               <div className="text-xs uppercase tracking-widest text-white/40 mb-3">
                 What happens next?
               </div>
               {[
-                "We review your project brief",
+                "We review your project details",
                 "Free strategy call within 24h",
                 "Detailed proposal & timeline",
                 "Project kickoff on your approval",
@@ -1549,9 +1431,58 @@ function Contact() {
           {/* Form / Success */}
           <div className="lg:col-span-3 glass gradient-border rounded-3xl overflow-hidden">
             <AnimatePresence mode="wait">
-              {sent ? (
+              {sendFailed ? (
+                <motion.div
+                  key="error"
+                  role="alert"
+                  initial={{ opacity: 0, scale: 0.95 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.95 }}
+                  transition={{ duration: 0.4 }}
+                  className="flex flex-col items-center justify-center py-20 px-8 text-center h-full"
+                >
+                  <motion.div
+                    initial={{ scale: 0 }}
+                    animate={{ scale: 1 }}
+                    transition={{ type: "spring", stiffness: 200, damping: 15, delay: 0.1 }}
+                    className="grid h-20 w-20 place-items-center rounded-full bg-red-500/20 border border-red-500/30 mb-6"
+                  >
+                    <AlertTriangle className="h-10 w-10 text-red-400" strokeWidth={1.5} />
+                  </motion.div>
+                  <h3 className="font-display text-2xl font-semibold">Message Not Sent</h3>
+                  <p className="mt-3 text-white/60 max-w-sm">
+                    WhatsApp was blocked by your browser and the email backup also failed.
+                    Please reach us directly:
+                  </p>
+                  <div className="mt-6 flex flex-col gap-3 w-full max-w-xs">
+                    <a
+                      href="mailto:joatkenya120@gmail.com"
+                      className="inline-flex items-center justify-center gap-2 rounded-full glass px-6 py-3 text-sm font-semibold hover:bg-white/10 transition"
+                    >
+                      <Mail className="h-4 w-4" />
+                      joatkenya120@gmail.com
+                    </a>
+                    <a
+                      href="https://api.whatsapp.com/send?phone=254748176338&text=Hi%2C%20I%27m%20interested%20in%20your%20web%20design%20services"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center gap-2 rounded-full bg-emerald-500/20 border border-emerald-500/30 px-6 py-3 text-sm font-semibold text-emerald-400 hover:bg-emerald-500/30 transition"
+                    >
+                      <MessageCircle className="h-4 w-4" />
+                      Open WhatsApp directly
+                    </a>
+                  </div>
+                  <button
+                    onClick={() => setSendFailed(false)}
+                    className="mt-6 text-xs text-white/30 hover:text-white/60 transition"
+                  >
+                    Try again
+                  </button>
+                </motion.div>
+              ) : sent ? (
                 <motion.div
                   key="success"
+                  role="status"
                   initial={{ opacity: 0, scale: 0.95 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.95 }}
@@ -1566,11 +1497,16 @@ function Contact() {
                   >
                     <Check className="h-10 w-10 text-white" strokeWidth={2.5} />
                   </motion.div>
-                  <h3 className="font-display text-2xl font-semibold">Brief Received!</h3>
+                  <h3 className="font-display text-2xl font-semibold">Request Received!</h3>
                   <p className="mt-3 text-white/60 max-w-sm">
-                    Thank you! We've received your project brief and will respond
-                    with a detailed plan and free quote within 24 hours.
+                    Thank you! We've received your details and will respond
+                    with a detailed proposal and free quote within 24 hours.
                   </p>
+                  {emailError && (
+                    <p className="mt-2 text-xs text-yellow-400/80 max-w-xs">
+                      Note: email confirmation may not have been delivered — we have your details via WhatsApp.
+                    </p>
+                  )}
                   <a
                     href="https://api.whatsapp.com/send?phone=254748176338&text=Hi%2C%20I%27m%20interested%20in%20your%20web%20design%20services"
                     target="_blank"
@@ -1578,13 +1514,13 @@ function Contact() {
                     className="mt-8 inline-flex items-center gap-2 rounded-full bg-emerald-500 px-6 py-3 text-sm font-semibold hover:bg-emerald-400 transition"
                   >
                     <MessageCircle className="h-4 w-4" />
-                    Or chat on WhatsApp for instant reply
+                    Chat on WhatsApp for a faster reply
                   </a>
                   <button
                     onClick={() => setSent(false)}
                     className="mt-4 text-xs text-white/30 hover:text-white/60 transition"
                   >
-                    Submit another enquiry
+                    Send another request
                   </button>
                 </motion.div>
               ) : (
@@ -1597,10 +1533,10 @@ function Contact() {
                   className="p-6 sm:p-8 space-y-4"
                 >
                   <div className="grid gap-4 sm:grid-cols-2">
-                    <ContactField label="Your Name" type="text" name="name" placeholder="" required />
-                    <ContactField label="Company / Business" type="text" name="company" placeholder="" />
-                    <ContactField label="Email Address" type="email" name="email" placeholder="" required />
-                    <ContactField label="Phone Number" type="tel" name="phone" placeholder="" />
+                    <ContactField label="Your Name" type="text" name="name" placeholder="" required autoComplete="name" maxLength={100} />
+                    <ContactField label="Company / Business" type="text" name="company" placeholder="" autoComplete="organization" maxLength={100} />
+                    <ContactField label="Email Address" type="email" name="email" placeholder="" required autoComplete="email" maxLength={254} />
+                    <ContactField label="Phone Number" type="tel" name="phone" placeholder="" autoComplete="tel" maxLength={20} />
                   </div>
 
                   <div className="grid gap-4 sm:grid-cols-3">
@@ -1610,14 +1546,16 @@ function Contact() {
                   </div>
 
                   <div>
-                    <label className="text-xs uppercase tracking-widest text-white/50">
-                      Project Description
+                    <label htmlFor="message" className="text-xs uppercase tracking-widest text-white/50">
+                      About Your Project
                     </label>
                     <textarea
+                      id="message"
                       name="message"
                       rows={5}
+                      maxLength={2000}
                       placeholder="Tell us about your project, goals, and any specific features you need…"
-                      className="mt-2 w-full rounded-xl bg-white/5 border border-white/10 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#7C3AED] resize-none"
+                      className="mt-2 w-full rounded-xl bg-white/5 border border-white/10 px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-[#7C3AED] resize-none"
                     />
                   </div>
 
@@ -1626,7 +1564,7 @@ function Contact() {
                     disabled={loading}
                     className="inline-flex w-full items-center justify-center gap-2 rounded-full gradient-brand px-6 py-3.5 text-sm font-semibold shadow-[0_20px_60px_-20px_rgba(124,58,237,0.7)] hover:scale-[1.01] transition disabled:opacity-70 disabled:cursor-not-allowed disabled:scale-100"
                   >
-                    {loading ? "Sending…" : <> Send Project Brief <ArrowRight className="h-4 w-4" /> </>}
+                    {loading ? "Sending…" : <> Get My Free Quote <ArrowRight className="h-4 w-4" /> </>}
                   </button>
                 </motion.form>
               )}
@@ -1642,12 +1580,14 @@ function ContactField({
   label,
   ...rest
 }: { label: string } & React.InputHTMLAttributes<HTMLInputElement>) {
+  const id = (rest.name as string) ?? label.toLowerCase().replace(/\s+/g, "-");
   return (
     <div>
-      <label className="text-xs uppercase tracking-widest text-white/50">{label}</label>
+      <label htmlFor={id} className="text-xs uppercase tracking-widest text-white/50">{label}</label>
       <input
+        id={id}
         {...rest}
-        className="mt-2 w-full rounded-xl bg-white/5 border border-white/10 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#7C3AED]"
+        className="mt-2 w-full rounded-xl bg-white/5 border border-white/10 px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-[#7C3AED]"
       />
     </div>
   );
@@ -1656,11 +1596,14 @@ function ContactField({
 function SelectField({ label, name, options }: { label: string; name: string; options: string[] }) {
   return (
     <div>
-      <label className="text-xs uppercase tracking-widest text-white/50">{label}</label>
+      <label htmlFor={name} className="text-xs uppercase tracking-widest text-white/50">{label}</label>
       <select
+        id={name}
         name={name}
-        className="mt-2 w-full rounded-xl bg-white/5 border border-white/10 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#7C3AED] text-white/80"
+        defaultValue=""
+        className="mt-2 w-full rounded-xl bg-white/5 border border-white/10 px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-[#7C3AED] text-white/80"
       >
+        <option value="" disabled className="bg-[#0B0F19] text-white/40">Select…</option>
         {options.map((o) => (
           <option key={o} value={o} className="bg-[#0B0F19]">
             {o}
@@ -1681,7 +1624,7 @@ function Footer() {
           <div>
             <a href="#top" className="flex items-center gap-2.5">
               <span className="grid h-9 w-9 place-items-center rounded-xl gradient-brand font-bold text-lg">
-                L
+                J
               </span>
               <span className="font-display text-lg font-semibold">
                 Joat Kenya<span className="text-white/40"> Craft Smith</span>
@@ -1691,13 +1634,19 @@ function Footer() {
               Premium web design agency building modern websites for businesses worldwide.
             </p>
             <div className="mt-5 flex gap-3">
-              {[MessageCircle, Mail].map((I, i) => (
+              {[
+                { Icon: MessageCircle, href: "https://api.whatsapp.com/send?phone=254748176338&text=Hi%2C%20I%27m%20interested%20in%20your%20web%20design%20services", label: "WhatsApp" },
+                { Icon: Mail, href: "mailto:joatkenya120@gmail.com", label: "Email" },
+              ].map(({ Icon, href, label }) => (
                 <a
-                  key={i}
-                  href="#"
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={label}
                   className="grid h-9 w-9 place-items-center rounded-xl glass hover:bg-white/10 transition"
                 >
-                  <I className="h-4 w-4" />
+                  <Icon className="h-4 w-4" />
                 </a>
               ))}
             </div>
@@ -1833,7 +1782,8 @@ function WhatsAppWidget() {
         whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.95 }}
         className="h-14 w-14 rounded-full bg-emerald-500 shadow-[0_20px_50px_-15px_rgba(16,185,129,0.9)] text-white grid place-items-center"
-        aria-label="Chat on WhatsApp"
+        aria-label={open ? "Close chat" : "Chat on WhatsApp"}
+        aria-expanded={open}
       >
         <AnimatePresence mode="wait">
           {open ? (
@@ -1857,7 +1807,7 @@ function StickyButtons() {
   const [show, setShow] = useState(false);
   useEffect(() => {
     const onScroll = () => setShow(window.scrollY > 400);
-    window.addEventListener("scroll", onScroll);
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
@@ -1895,7 +1845,7 @@ function BackToTop() {
   const [show, setShow] = useState(false);
   useEffect(() => {
     const onScroll = () => setShow(window.scrollY > 600);
-    window.addEventListener("scroll", onScroll);
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
   return (
@@ -1933,9 +1883,7 @@ function AgencyWebsite() {
         <WhyChooseUs />
         <Pricing />
         <Process />
-        <Testimonials />
         <FAQ />
-        <Blog />
         <Contact />
       </main>
       <Footer />

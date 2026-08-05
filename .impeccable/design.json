@@ -1,0 +1,344 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-08-05T00:00:00Z",
+  "title": "Design System: Joat Kenya Craft Smith",
+  "extensions": {
+    "colorMeta": {
+      "bg-abyss": {
+        "role": "neutral",
+        "displayName": "Abyss Navy",
+        "canonical": "oklch(0.14 0.03 265)",
+        "tonalRamp": [
+          "oklch(0.08 0.03 265)",
+          "oklch(0.14 0.03 265)",
+          "oklch(0.18 0.03 265)",
+          "oklch(0.22 0.03 265)",
+          "oklch(0.30 0.03 265)",
+          "oklch(0.40 0.03 265)",
+          "oklch(0.55 0.03 265)",
+          "oklch(0.70 0.03 265)"
+        ]
+      },
+      "surface-glass": {
+        "role": "neutral",
+        "displayName": "Glass Surface",
+        "canonical": "oklch(0.18 0.03 265)",
+        "tonalRamp": [
+          "oklch(0.10 0.03 265)",
+          "oklch(0.14 0.03 265)",
+          "oklch(0.18 0.03 265)",
+          "oklch(0.22 0.03 265)",
+          "oklch(0.28 0.03 265)",
+          "oklch(0.36 0.03 265)",
+          "oklch(0.48 0.03 265)",
+          "oklch(0.65 0.03 265)"
+        ]
+      },
+      "surface-muted": {
+        "role": "neutral",
+        "displayName": "Muted Surface",
+        "canonical": "oklch(0.22 0.03 265)",
+        "tonalRamp": [
+          "oklch(0.12 0.03 265)",
+          "oklch(0.16 0.03 265)",
+          "oklch(0.22 0.03 265)",
+          "oklch(0.30 0.03 265)",
+          "oklch(0.38 0.03 265)",
+          "oklch(0.50 0.03 265)",
+          "oklch(0.64 0.03 265)",
+          "oklch(0.80 0.03 265)"
+        ]
+      },
+      "signal-blue": {
+        "role": "primary",
+        "displayName": "Signal Blue",
+        "canonical": "oklch(0.60 0.22 265)",
+        "tonalRamp": [
+          "oklch(0.12 0.22 265)",
+          "oklch(0.22 0.22 265)",
+          "oklch(0.32 0.22 265)",
+          "oklch(0.44 0.22 265)",
+          "oklch(0.60 0.22 265)",
+          "oklch(0.70 0.20 265)",
+          "oklch(0.82 0.14 265)",
+          "oklch(0.94 0.05 265)"
+        ]
+      },
+      "veil-purple": {
+        "role": "primary",
+        "displayName": "Veil Purple",
+        "canonical": "oklch(0.55 0.26 300)",
+        "tonalRamp": [
+          "oklch(0.12 0.26 300)",
+          "oklch(0.22 0.26 300)",
+          "oklch(0.33 0.26 300)",
+          "oklch(0.44 0.26 300)",
+          "oklch(0.55 0.26 300)",
+          "oklch(0.66 0.22 300)",
+          "oklch(0.78 0.14 300)",
+          "oklch(0.93 0.05 300)"
+        ]
+      },
+      "horizon-cyan": {
+        "role": "tertiary",
+        "displayName": "Horizon Cyan",
+        "canonical": "oklch(0.75 0.14 210)",
+        "tonalRamp": [
+          "oklch(0.15 0.14 210)",
+          "oklch(0.28 0.14 210)",
+          "oklch(0.40 0.14 210)",
+          "oklch(0.55 0.14 210)",
+          "oklch(0.75 0.14 210)",
+          "oklch(0.83 0.10 210)",
+          "oklch(0.90 0.06 210)",
+          "oklch(0.97 0.02 210)"
+        ]
+      },
+      "text-white": {
+        "role": "neutral",
+        "displayName": "Text White",
+        "canonical": "oklch(0.99 0 0)",
+        "tonalRamp": [
+          "oklch(0.40 0 0)",
+          "oklch(0.52 0 0)",
+          "oklch(0.62 0 0)",
+          "oklch(0.70 0 0)",
+          "oklch(0.80 0 0)",
+          "oklch(0.88 0 0)",
+          "oklch(0.94 0 0)",
+          "oklch(0.99 0 0)"
+        ]
+      },
+      "text-muted": {
+        "role": "neutral",
+        "displayName": "Soft Fog",
+        "canonical": "oklch(0.72 0.03 250)",
+        "tonalRamp": [
+          "oklch(0.20 0.03 250)",
+          "oklch(0.30 0.03 250)",
+          "oklch(0.44 0.03 250)",
+          "oklch(0.56 0.03 250)",
+          "oklch(0.72 0.03 250)",
+          "oklch(0.82 0.02 250)",
+          "oklch(0.90 0.01 250)",
+          "oklch(0.97 0.005 250)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero headline only. Always rendered as gradient text: white to #a5b4fc to #67e8f9, background-clip."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings. Always rendered as gradient text. Applied to h2 inside SectionHeader."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card titles, service names, FAQ questions, blog headlines. Space Grotesk 600. Solid white."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "All running copy and descriptions. Inter 400. rgba(255,255,255,0.60)."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Form labels, eyebrow chips, metadata. Inter 500, uppercase, wide tracking. rgba(255,255,255,0.50)."
+      }
+    },
+    "shadows": [
+      {
+        "name": "veil-pulse",
+        "value": "0 20px 80px -20px rgba(124, 58, 237, 0.5)",
+        "purpose": "Standard glow for elevated interactive elements and floating metric badges."
+      },
+      {
+        "name": "signal-halo",
+        "value": "0 30px 80px -30px rgba(37, 99, 235, 0.35)",
+        "purpose": "Softer blue glow for the hero browser mockup and large section containers."
+      },
+      {
+        "name": "cta-flare",
+        "value": "0 20px 60px -20px rgba(124, 58, 237, 0.7)",
+        "purpose": "Strong purple glow under primary CTA buttons."
+      },
+      {
+        "name": "nav-glow",
+        "value": "0 10px 40px -20px rgba(37, 99, 235, 0.6)",
+        "purpose": "Blue glow applied to the navigation bar after scroll threshold."
+      },
+      {
+        "name": "emerald-lift",
+        "value": "0 20px 60px -20px rgba(16, 185, 129, 0.7)",
+        "purpose": "Green glow for the WhatsApp CTA card only. Not part of the core brand shadow stack."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-standard",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Default easing for fadeUp entrance animations. Spring-like, fast out."
+      },
+      {
+        "name": "duration-enter",
+        "value": "0.6s",
+        "purpose": "Standard entrance animation duration for section elements."
+      },
+      {
+        "name": "duration-fast",
+        "value": "0.2s",
+        "purpose": "State transitions: hover, focus, color change."
+      },
+      {
+        "name": "duration-medium",
+        "value": "0.3s",
+        "purpose": "Expand/collapse animations (FAQ accordion height)."
+      },
+      {
+        "name": "float-cycle",
+        "value": "8s ease-in-out infinite",
+        "purpose": "Breathing float animation for metric badge overlays on the hero mockup."
+      },
+      {
+        "name": "marquee-cycle",
+        "value": "35s linear infinite",
+        "purpose": "Client logo scrolling strip. Pauses on hover."
+      }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "xl", "value": "1280px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Main conversion CTA. Blue-to-purple gradient pill with strong purple glow. Scale on hover.",
+      "html": "<button class=\"ds-btn-primary\">Get Free Quote <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"/><polyline points=\"12 5 19 12 12 19\"/></svg></button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 8px; background: linear-gradient(135deg, #2563EB, #7C3AED); color: #ffffff; border: none; border-radius: 9999px; padding: 14px 28px; font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; font-size: 0.875rem; font-weight: 600; cursor: pointer; box-shadow: 0 20px 60px -20px rgba(124, 58, 237, 0.7); transition: transform 0.2s ease, box-shadow 0.2s ease; text-decoration: none; } .ds-btn-primary:hover { transform: scale(1.02); box-shadow: 0 24px 64px -16px rgba(124, 58, 237, 0.85); } .ds-btn-primary:focus-visible { outline: 2px solid #7C3AED; outline-offset: 2px; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary action. Glass surface pill, no shadow at rest. Hover lightens background.",
+      "html": "<button class=\"ds-btn-ghost\">View Portfolio <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"7\" y1=\"17\" x2=\"17\" y2=\"7\"/><polyline points=\"7 7 17 7 17 17\"/></svg></button>",
+      "css": ".ds-btn-ghost { display: inline-flex; align-items: center; gap: 8px; background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02)); border: 1px solid rgba(255,255,255,0.08); backdrop-filter: blur(18px) saturate(140%); color: #ffffff; border-radius: 9999px; padding: 14px 28px; font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; font-size: 0.875rem; font-weight: 600; cursor: pointer; transition: background 0.2s ease; text-decoration: none; } .ds-btn-ghost:hover { background: rgba(255,255,255,0.10); } .ds-btn-ghost:focus-visible { outline: 2px solid #7C3AED; outline-offset: 2px; }"
+    },
+    {
+      "name": "Glass Card",
+      "kind": "card",
+      "refersTo": "button-ghost",
+      "description": "Primary container for services, stats, portfolio items. Glassmorphism surface with 1px tri-stop gradient border.",
+      "html": "<div class=\"ds-card\"><div class=\"ds-card-icon\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"white\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"16 18 22 12 16 6\"/><polyline points=\"8 6 2 12 8 18\"/></svg></div><h3 class=\"ds-card-title\">Corporate Websites</h3><p class=\"ds-card-body\">Professional, conversion-optimised websites that establish authority and drive enquiries for established businesses.</p></div>",
+      "css": ".ds-card { position: relative; background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02)); border: 1px solid rgba(255,255,255,0.08); backdrop-filter: blur(18px) saturate(140%); border-radius: 24px; padding: 24px; color: #ffffff; font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; } .ds-card::before { content: ''; position: absolute; inset: 0; border-radius: 24px; padding: 1px; background: linear-gradient(135deg, rgba(37,99,235,0.6), rgba(124,58,237,0.6), rgba(6,182,212,0.4)); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; } .ds-card-icon { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 10px; background: linear-gradient(135deg, #2563EB, #7C3AED); margin-bottom: 16px; } .ds-card-title { font-family: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif; font-size: 1.125rem; font-weight: 600; color: #ffffff; margin: 0 0 8px; } .ds-card-body { font-size: 0.875rem; line-height: 1.6; color: rgba(255,255,255,0.60); margin: 0; }"
+    },
+    {
+      "name": "Section Eyebrow Chip",
+      "kind": "chip",
+      "refersTo": "chip-filter",
+      "description": "Small label pill that introduces each section. Glass surface, uppercase label, Sparkles icon prefix.",
+      "html": "<span class=\"ds-eyebrow\"><svg class=\"ds-eyebrow-icon\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#7C3AED\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3l1.912 5.813a2 2 0 001.272 1.272L21 12l-5.816 1.916a2 2 0 00-1.272 1.272L12 21l-1.912-5.812a2 2 0 00-1.272-1.272L3 12l5.816-1.915a2 2 0 001.272-1.272L12 3z\"/></svg>Our Services</span>",
+      "css": ".ds-eyebrow { display: inline-flex; align-items: center; gap: 8px; background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02)); border: 1px solid rgba(255,255,255,0.08); backdrop-filter: blur(18px) saturate(140%); border-radius: 9999px; padding: 6px 12px; font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.70); } .ds-eyebrow-icon { flex-shrink: 0; }"
+    },
+    {
+      "name": "Filter Chip",
+      "kind": "chip",
+      "refersTo": "chip-filter",
+      "description": "Portfolio industry filter tab. Inactive = glass; active = gradient-brand. Both are pills.",
+      "html": "<div class=\"ds-chip-group\"><button class=\"ds-chip ds-chip-active\">All</button><button class=\"ds-chip\">Real Estate</button><button class=\"ds-chip\">Education</button><button class=\"ds-chip\">Restaurant</button></div>",
+      "css": ".ds-chip-group { display: flex; gap: 8px; flex-wrap: wrap; } .ds-chip { background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02)); border: 1px solid rgba(255,255,255,0.08); backdrop-filter: blur(18px) saturate(140%); border-radius: 9999px; padding: 6px 16px; font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; font-size: 0.875rem; font-weight: 500; color: rgba(255,255,255,0.60); cursor: pointer; transition: background 0.15s ease, color 0.15s ease; white-space: nowrap; } .ds-chip:hover { background: rgba(255,255,255,0.10); color: #ffffff; } .ds-chip:focus-visible { outline: 2px solid #7C3AED; outline-offset: 2px; } .ds-chip-active { background: linear-gradient(135deg, #2563EB, #7C3AED) !important; border-color: transparent !important; color: #ffffff !important; } .ds-chip-active:hover { opacity: 0.95; }"
+    },
+    {
+      "name": "Input Field",
+      "kind": "input",
+      "refersTo": "chip-filter",
+      "description": "Form text input. Glass surface, frost border, Veil Purple focus ring. Used across the contact form.",
+      "html": "<div class=\"ds-field\"><label class=\"ds-label\" for=\"ds-input-email\">Email Address</label><input class=\"ds-input\" id=\"ds-input-email\" type=\"email\" placeholder=\"hello@business.com\" /></div>",
+      "css": ".ds-field { display: flex; flex-direction: column; gap: 6px; } .ds-label { font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.50); } .ds-input { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.10); border-radius: 12px; padding: 12px 16px; font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; font-size: 0.875rem; color: #ffffff; outline: none; transition: border-color 0.2s ease, box-shadow 0.2s ease; width: 100%; } .ds-input::placeholder { color: rgba(255,255,255,0.25); } .ds-input:focus { border-color: rgba(124,58,237,0.5); box-shadow: 0 0 0 2px rgba(124,58,237,0.25); }"
+    },
+    {
+      "name": "Navigation Bar",
+      "kind": "nav",
+      "refersTo": "button-primary",
+      "description": "Fixed header. Transparent at top, glass + glow on scroll. Logo tile + brand name + links + pill CTA.",
+      "html": "<header class=\"ds-nav\"><a href=\"#\" class=\"ds-nav-brand\"><span class=\"ds-nav-logo\">J</span><span class=\"ds-nav-name\">Joat Kenya <span class=\"ds-nav-name-dim\">Craft Smith</span></span></a><nav class=\"ds-nav-links\"><a href=\"#\" class=\"ds-nav-link\">Services</a><a href=\"#\" class=\"ds-nav-link\">Portfolio</a><a href=\"#\" class=\"ds-nav-link\">Process</a><a href=\"#\" class=\"ds-nav-link\">Contact</a></nav><a href=\"#\" class=\"ds-nav-cta\">Get Free Quote <svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"/><polyline points=\"12 5 19 12 12 19\"/></svg></a></header>",
+      "css": ".ds-nav { display: flex; align-items: center; justify-content: space-between; padding: 12px 24px; background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02)); border: 1px solid rgba(255,255,255,0.08); backdrop-filter: blur(18px) saturate(140%); border-radius: 16px; box-shadow: 0 10px 40px -20px rgba(37,99,235,0.6); } .ds-nav-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; } .ds-nav-logo { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 10px; background: linear-gradient(135deg, #2563EB, #7C3AED); color: #ffffff; font-family: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif; font-size: 1.125rem; font-weight: 700; box-shadow: 0 10px 30px -10px rgba(124,58,237,0.7); flex-shrink: 0; } .ds-nav-name { font-family: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif; font-size: 1.125rem; font-weight: 600; letter-spacing: -0.015em; color: #ffffff; } .ds-nav-name-dim { color: rgba(255,255,255,0.40); } .ds-nav-links { display: flex; gap: 28px; } .ds-nav-link { font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; font-size: 0.875rem; color: rgba(255,255,255,0.70); text-decoration: none; transition: color 0.2s ease; } .ds-nav-link:hover { color: #ffffff; } .ds-nav-cta { display: inline-flex; align-items: center; gap: 8px; background: linear-gradient(135deg, #2563EB, #7C3AED); color: #ffffff; border-radius: 9999px; padding: 8px 16px; font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; font-size: 0.875rem; font-weight: 500; text-decoration: none; box-shadow: 0 10px 30px -10px rgba(37,99,235,0.7); transition: opacity 0.2s ease; } .ds-nav-cta:hover { opacity: 0.92; }"
+    },
+    {
+      "name": "Gradient Heading",
+      "kind": "custom",
+      "refersTo": "button-ghost",
+      "description": "Signature typographic treatment. White-to-indigo-to-cyan gradient clipped to text. Used on all section and hero headings.",
+      "html": "<div class=\"ds-heading-block\"><span class=\"ds-eyebrow-sm\">Portfolio</span><h2 class=\"ds-headline\">Built for every industry</h2><p class=\"ds-subline\">Explore our work across different sectors. Every project is custom-designed to convert and impress.</p></div>",
+      "css": ".ds-heading-block { text-align: center; max-width: 640px; } .ds-eyebrow-sm { display: inline-flex; align-items: center; gap: 8px; background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02)); border: 1px solid rgba(255,255,255,0.08); border-radius: 9999px; padding: 4px 12px; font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; font-size: 0.7rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.70); margin-bottom: 20px; } .ds-headline { font-family: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif; font-size: clamp(1.75rem, 4vw, 3rem); font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; background: linear-gradient(135deg, #ffffff 0%, #a5b4fc 50%, #67e8f9 100%); -webkit-background-clip: text; background-clip: text; color: transparent; margin: 0 0 16px; } .ds-subline { font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; font-size: 1rem; line-height: 1.6; color: rgba(255,255,255,0.60); margin: 0; }"
+    },
+    {
+      "name": "WhatsApp CTA Card",
+      "kind": "custom",
+      "refersTo": "button-primary",
+      "description": "Signature contact entry point. Emerald gradient card with green glow shadow. The highest-priority conversion surface.",
+      "html": "<a href=\"#\" class=\"ds-whatsapp-card\"><span class=\"ds-whatsapp-icon\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"white\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z\"/></svg></span><div class=\"ds-whatsapp-text\"><div class=\"ds-whatsapp-title\">Chat on WhatsApp</div><div class=\"ds-whatsapp-sub\">Fastest way to reach us — we reply instantly</div></div><svg class=\"ds-whatsapp-arrow\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"white\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"7\" y1=\"17\" x2=\"17\" y2=\"7\"/><polyline points=\"7 7 17 7 17 17\"/></svg></a>",
+      "css": ".ds-whatsapp-card { display: flex; align-items: center; gap: 16px; background: linear-gradient(135deg, #10b981, #059669); border-radius: 24px; padding: 20px; color: #ffffff; text-decoration: none; box-shadow: 0 20px 60px -20px rgba(16,185,129,0.7); transition: transform 0.2s ease; } .ds-whatsapp-card:hover { transform: scale(1.01); } .ds-whatsapp-icon { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 16px; background: rgba(255,255,255,0.15); flex-shrink: 0; } .ds-whatsapp-text { flex: 1; } .ds-whatsapp-title { font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; font-size: 1rem; font-weight: 600; margin-bottom: 2px; } .ds-whatsapp-sub { font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; font-size: 0.875rem; color: rgba(255,255,255,0.80); } .ds-whatsapp-arrow { flex-shrink: 0; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Signal Tower",
+    "overview": "Joat Kenya Craft Smith exists in the upper atmosphere — authoritative, luminous, and deliberately above the noise. The visual world is built on deep space, deliberate restraint, and a precise spectrum of light: three accent colors that feel earned, not decorative. The system projects readiness and capability without shouting. Every element contributes to a gravitational pull that draws the visitor downward and toward conversion.\n\nThe surface character is glass over void. Cards, containers, and interactive elements read as frosted panels floating above the abyss background, separated by calibrated glow rather than opaque boundaries. Gradients are directional — always flowing blue-to-purple or the full tri-stop blue-purple-cyan — and appear only on elements that carry action or signal premium status. Static surfaces remain flat and glassmorphic; decoration is reserved for moments of agency.\n\nThe overall feeling is refined confidence. The system actively resists the temptation to oversaturate or over-animate: every glow, every gradient exists because it earns its screen real estate. This is a beacon, not a fireworks display.",
+    "keyCharacteristics": [
+      "Deep space foundation with a controlled luminous horizon",
+      "Glassmorphism for surfaces; gradient reserved for action and identity",
+      "Tri-color brand spectrum used only where it earns its place",
+      "Pill shapes for CTAs, soft rounds for containers, no hard corners",
+      "Motion that breathes, not performs"
+    ],
+    "rules": [
+      {
+        "name": "The Gradient Rationing Rule",
+        "body": "Brand gradients — blue-to-purple and the tri-stop — apply only to primary CTAs, the logo tile, active filter chips, and section glow overlays. No gradient on static text, borders, or decorative containers. Its rarity is its power.",
+        "section": "colors"
+      },
+      {
+        "name": "The Glow-Tracks-Intent Rule",
+        "body": "Colored glow shadows appear only under interactive or elevated elements. A glass card at rest casts no glow. An active CTA or hovered metric badge casts a directional glow matching its nearest accent stop.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two-Font Rule",
+        "body": "Space Grotesk owns all structural headings and the brand name. Inter owns all running text, labels, and UI copy. No third font is introduced.",
+        "section": "typography"
+      },
+      {
+        "name": "The Gradient-Headline Rule",
+        "body": "Section and hero headings use gradient text (white to indigo-200 to cyan-200). Supporting titles and card headlines remain solid white. Never apply gradient text to body copy or interactive labels.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat-at-Rest Rule",
+        "body": "Surfaces cast no shadow in their default state. Shadows are a state response — they appear on hover, on active, or when an element is structurally elevated. A glowing static card is a design error.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do use linear-gradient(135deg, #2563EB, #7C3AED) as the exclusive background for primary CTAs, active chips, and the logo tile.",
+      "Do pair .glass with .gradient-border on premium containers — stat cards, the contact form, the hero browser mockup — to signal top-tier status.",
+      "Do render all section and hero headings as gradient text (white → #a5b4fc → #67e8f9). This is the page's dominant typographic signature.",
+      "Do restrict Horizon Cyan (#06B6D4) to terminal gradient stops and spark moments only. It should never lead a UI element alone.",
+      "Do use pill shapes (border-radius: 9999px) exclusively for buttons, filter chips, and eyebrow labels. Containers always use a finite radius (12–28px).",
+      "Do scale glow shadows with elevation: nav < metric badge < ghost CTA < primary CTA. Glow hierarchy tracks action hierarchy."
+    ],
+    "donts": [
+      "Don't apply the brand gradient to decorative or static elements — section dividers, background stripes, text blocks. Generic SaaS blues are the explicit anti-reference for this system.",
+      "Don't introduce a third typeface. Space Grotesk and Inter are the only fonts.",
+      "Don't apply gradient text to body copy, labels, or interactive buttons. It belongs on headings only.",
+      "Don't add shadow to a glass card at rest. Shadows are earned through state — not decoration.",
+      "Don't use a corner radius below 10px anywhere in the UI. The form language is consistently soft.",
+      "Don't use white text at full opacity for secondary or descriptive content. The opacity scale (/70, /60, /50) communicates hierarchy within dark surfaces."
+    ]
+  }
+}

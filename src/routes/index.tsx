@@ -1010,10 +1010,13 @@ function WhyChooseUs() {
 
 // ─── Pricing ──────────────────────────────────────────────────────────────────
 
+const USD_TO_KES = 130; // update this one number to refresh all KES prices
+
 const PLANS = [
   {
     name: "Starter",
     price: "$800",
+    usdAmount: 800,
     note: "starting from",
     desc: "Perfect for small businesses, startups, and personal brands.",
     highlight: false,
@@ -1031,6 +1034,7 @@ const PLANS = [
   {
     name: "Professional",
     price: "$2,500",
+    usdAmount: 2500,
     note: "starting from",
     desc: "For growing businesses that need more power and features.",
     highlight: true,
@@ -1049,6 +1053,7 @@ const PLANS = [
   {
     name: "Enterprise",
     price: "Custom",
+    usdAmount: null,
     note: "tailored to your needs",
     desc: "For large organizations with complex, custom requirements.",
     highlight: false,
@@ -1112,6 +1117,11 @@ function Pricing() {
                 </span>
                 <span className="text-sm text-white/40">{plan.note}</span>
               </div>
+              {plan.usdAmount && (
+                <p className="mt-1 text-xs text-white/40">
+                  ≈ KES {(plan.usdAmount * USD_TO_KES).toLocaleString()}
+                </p>
+              )}
               <p className="mt-3 text-sm text-white/55 leading-relaxed">{plan.desc}</p>
 
               <ul className="mt-6 space-y-2.5 flex-1">
@@ -1144,8 +1154,8 @@ function Pricing() {
             Get a free custom quote →
           </a>
         </p>
-        <p className="mt-2 text-center text-xs text-white/50">
-          Equivalent from approx. KES 104,000 · Pay via M-Pesa, bank transfer, or Stripe
+        <p className="mt-2 text-center text-xs text-white/40">
+          Prices in USD. KES and M-Pesa payments accepted.
         </p>
       </div>
     </section>

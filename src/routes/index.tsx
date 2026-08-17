@@ -45,6 +45,7 @@ import {
   Bed,
   Briefcase,
   AlertTriangle,
+  ArrowLeft,
 } from "lucide-react";
 
 import heroBg from "@/assets/hero-bg.jpg";
@@ -1717,8 +1718,48 @@ function FooterCol({ title, links }: { title: string; links: [string, string][] 
 
 // ─── WhatsApp Chat Widget ──────────────────────────────────────────────────────
 
+const WA_URL =
+  "https://api.whatsapp.com/send?phone=254748176338&text=Hi%2C%20I%27m%20interested%20in%20your%20web%20design%20services";
+
+const CHAT_FAQS = [
+  {
+    id: "services",
+    question: "What services do you offer?",
+    answer:
+      "We design and build business websites, e-commerce stores, landing pages, booking systems, and portfolio sites — plus add-ons like SEO, WhatsApp integration, and AI chatbots. Whatever your industry, we've got you covered.",
+  },
+  {
+    id: "cost",
+    question: "How much does a website cost?",
+    answer:
+      "Projects start from KES 15,000 for a simple landing page and go up to KES 150,000+ for full e-commerce stores with custom features. We offer flexible payment plans and will send you a free detailed quote after a short chat.",
+  },
+  {
+    id: "timeline",
+    question: "How long does a project take?",
+    answer:
+      "Most websites are ready in 1–3 weeks. Complex platforms with custom integrations can take 4–8 weeks. We always share a clear timeline and milestones before we start so there are no surprises.",
+  },
+  {
+    id: "start",
+    question: "How do I get started?",
+    answer:
+      "Easy — tap the WhatsApp button below or fill out the contact form on this page. We'll reply within minutes to learn about your project and send you a free quote.",
+  },
+] as const;
+
+type FaqId = (typeof CHAT_FAQS)[number]["id"];
+
 function WhatsAppWidget() {
   const [open, setOpen] = useState(false);
+  const [activeId, setActiveId] = useState<FaqId | null>(null);
+
+  const activeFaq = CHAT_FAQS.find((f) => f.id === activeId) ?? null;
+
+  function handleClose() {
+    setOpen(false);
+    setActiveId(null);
+  }
 
   return (
     <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3">
@@ -1730,22 +1771,33 @@ function WhatsAppWidget() {
             exit={{ opacity: 0, y: 16, scale: 0.95 }}
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
             className="w-72 rounded-2xl overflow-hidden shadow-2xl"
+            role="dialog"
+            aria-label="Chat with Joat Kenya"
           >
             {/* Header */}
             <div className="bg-emerald-500 px-4 py-3 flex items-center gap-3">
-              <div className="relative">
+              {activeFaq && (
+                <button
+                  onClick={() => setActiveId(null)}
+                  className="text-white/70 hover:text-white transition-colors shrink-0"
+                  aria-label="Back to questions"
+                >
+                  <ArrowLeft className="h-4 w-4" />
+                </button>
+              )}
+              <div className="relative shrink-0">
                 <div className="h-10 w-10 rounded-full bg-white/20 grid place-items-center text-white font-bold text-lg">
                   J
                 </div>
                 <span className="absolute bottom-0 right-0 h-3 w-3 rounded-full bg-green-300 border-2 border-emerald-500" />
               </div>
-              <div className="flex-1">
+              <div className="flex-1 min-w-0">
                 <p className="text-white font-semibold text-sm">Joat Kenya</p>
                 <p className="text-emerald-100 text-xs">Typically replies in minutes</p>
               </div>
               <button
-                onClick={() => setOpen(false)}
-                className="text-white/70 hover:text-white transition-colors"
+                onClick={handleClose}
+                className="text-white/70 hover:text-white transition-colors shrink-0"
                 aria-label="Close chat"
               >
                 <X className="h-4 w-4" />
@@ -1753,24 +1805,72 @@ function WhatsAppWidget() {
             </div>
 
             {/* Body */}
-            <div className="bg-[#ECE5DD] px-4 py-5">
-              <div className="bg-white rounded-2xl rounded-tl-none px-4 py-3 shadow-sm max-w-[85%]">
-                <p className="text-gray-800 text-sm leading-relaxed">
-                  Hi there! 👋 How can we help you today? We'd love to build something amazing for your business.
-                </p>
-                <p className="text-gray-400 text-[10px] mt-1 text-right">Just now</p>
-              </div>
+            <div className="bg-[#ECE5DD] px-4 py-4 flex flex-col gap-3">
+              <AnimatePresence mode="wait" initial={false}>
+                {!activeFaq ? (
+                  /* ── View A: greeting + question buttons ── */
+                  <motion.div
+                    key="home"
+                    initial={{ opacity: 0, x: -12 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={{ opacity: 0, x: -12 }}
+                    transition={{ duration: 0.18 }}
+                    className="flex flex-col gap-3"
+                  >
+                    {/* Greeting bubble */}
+                    <div className="bg-white rounded-2xl rounded-tl-none px-4 py-3 shadow-sm max-w-[90%]">
+                      <p className="text-gray-800 text-sm leading-relaxed">
+                        Hi there! 👋 How can we help you today? Pick a question or chat with us directly.
+                      </p>
+                    </div>
+
+                    {/* Quick-question buttons */}
+                    <div className="flex flex-col gap-2" role="list">
+                      {CHAT_FAQS.map((faq) => (
+                        <button
+                          key={faq.id}
+                          role="listitem"
+                          onClick={() => setActiveId(faq.id)}
+                          className="text-left text-sm text-emerald-700 bg-white hover:bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-2 shadow-sm transition-colors leading-snug"
+                        >
+                          {faq.question}
+                        </button>
+                      ))}
+                    </div>
+                  </motion.div>
+                ) : (
+                  /* ── View B: question echo + answer ── */
+                  <motion.div
+                    key={activeFaq.id}
+                    initial={{ opacity: 0, x: 12 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={{ opacity: 0, x: 12 }}
+                    transition={{ duration: 0.18 }}
+                    className="flex flex-col gap-3"
+                  >
+                    {/* Visitor question (right-aligned) */}
+                    <div className="self-end bg-emerald-500 text-white rounded-2xl rounded-tr-none px-4 py-3 shadow-sm max-w-[90%]">
+                      <p className="text-sm leading-relaxed">{activeFaq.question}</p>
+                    </div>
+
+                    {/* Bot answer (left-aligned) */}
+                    <div className="bg-white rounded-2xl rounded-tl-none px-4 py-3 shadow-sm max-w-[90%]">
+                      <p className="text-gray-800 text-sm leading-relaxed">{activeFaq.answer}</p>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </div>
 
-            {/* CTA */}
+            {/* WhatsApp CTA — always visible */}
             <a
-              href="https://api.whatsapp.com/send?phone=254748176338&text=Hi%2C%20I%27m%20interested%20in%20your%20web%20design%20services"
+              href={WA_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-600 transition-colors text-white font-semibold text-sm py-3"
             >
               <MessageCircle className="h-4 w-4" />
-              Start Chat on WhatsApp
+              Chat with us on WhatsApp
             </a>
           </motion.div>
         )}
